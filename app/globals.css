@@ -2111,6 +2111,7 @@ h2 em {
 
 /* Small boxes: buttons, inputs, chips, tags */
 .nav-cta,
+.text-link,
 .submit-button,
 .success-message button,
 .back-link,
@@ -2155,4 +2156,12 @@ h2 em {
 .section-wrap.is-highlighted::before {
 	border-radius: var(--radius-m);
 	corner-shape: squircle;
+}
+
+/* Status dots are perfect circles, never ovals: inside .product-tags the
+   dot is a span, so the tag padding/border would stretch it. */
+.status-pill .status-dot {
+	border: 0;
+	border-radius: 50%;
+	padding: 0;
 }
