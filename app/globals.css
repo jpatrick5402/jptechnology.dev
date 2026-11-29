@@ -2097,3 +2097,62 @@ h2 em {
 .product-tags .status-pill {
 	padding: 7px 12px;
 }
+
+/* Squircle corners (2026-11-29): soft superellipse corners across the
+   design system, replacing the squared look. `corner-shape: squircle`
+   gives true squircles in supporting browsers (Chrome/Edge); elsewhere
+   the border-radius fallback keeps the same soft look. Tune the three
+   tokens to dial the roundness up or down site-wide. */
+:root {
+	--radius-s: 12px;
+	--radius-m: 20px;
+	--radius-l: 28px;
+}
+
+/* Small boxes: buttons, inputs, chips, tags */
+.nav-cta,
+.submit-button,
+.success-message button,
+.back-link,
+.mobile-menu-toggle,
+.newsletter input[type="email"],
+.idea input,
+.idea textarea,
+.adaptive-form input,
+.adaptive-form textarea,
+.product-tags span,
+.product-page-tags span,
+.project-chip,
+.architecture-core,
+.board-core,
+.window-badge {
+	border-radius: var(--radius-s);
+	corner-shape: squircle;
+}
+
+/* Medium boxes: cards and modules */
+.architecture-module,
+.visual-window {
+	border-radius: var(--radius-m);
+	corner-shape: squircle;
+}
+.window-bar {
+	border-radius: var(--radius-m) var(--radius-m) 0 0;
+	corner-shape: squircle;
+}
+
+/* Large boxes: panels and hero visuals */
+.engineering-diagram,
+.circuit-board,
+.hero-art,
+.product-visual,
+.product-cta {
+	border-radius: var(--radius-l);
+	corner-shape: squircle;
+}
+
+/* Section highlight flash follows the same language */
+.section-wrap.is-highlighted::before {
+	border-radius: var(--radius-m);
+	corner-shape: squircle;
+}
