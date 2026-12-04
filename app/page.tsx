@@ -1,12 +1,17 @@
 "use client";
 
-import { FormEvent, MouseEvent, useEffect, useState } from "react";
+import { FormEvent, Fragment, MouseEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { HeroBackground } from "./components/HeroBackground";
 import { ProductsConceptVisual } from "./components/ProductsConceptVisual";
+import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { initiatives } from "./initiatives/data";
+
+const MotionLink = motion.create(Link);
 
 const SECTION_IDS = ["top", "about", "initiatives", "idea", "updates"];
 
@@ -31,6 +36,16 @@ export default function Home() {
 	const [newsletterError, setNewsletterError] = useState("");
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [highlightedId, setHighlightedId] = useState("");
+	const reduceMotion = useReducedMotion();
+
+	// shared hero entrance: rise + sharpen, staggered per element
+	const heroIn = (delay: number) => ({
+		initial: reduceMotion
+			? (false as const)
+			: { opacity: 0, y: 24, filter: "blur(6px)" },
+		animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+		transition: { duration: 0.7, delay, ease: EASE },
+	});
 
 	function goToSection(id: string) {
 		const target = document.getElementById(id);
@@ -180,66 +195,85 @@ export default function Home() {
 				className={`hero section-wrap${highlightedId === "top" ? " is-highlighted" : ""}`}
 				id="top"
 			>
+				<HeroBackground />
 				<div className="hero-copy">
-					<p className="eyebrow">
+					<motion.p className="eyebrow" {...heroIn(0.05)}>
 						<span className="live-dot" /> For people doing work that does not
 						fit a template.
-					</p>
+					</motion.p>
 					<h1>
-						<span className="path-step">
+						<motion.span className="path-step" {...heroIn(0.15)}>
 							<em>Real</em>
 							<span className="path-arrow" aria-hidden="true">
 								→
 							</span>
 							<span>People</span>
-						</span>
-						<span className="path-step">
+						</motion.span>
+						<motion.span className="path-step" {...heroIn(0.27)}>
 							<em>Tough</em>
 							<span className="path-arrow" aria-hidden="true">
 								→
 							</span>
 							<span>Problems</span>
-						</span>
-						<span className="path-step">
+						</motion.span>
+						<motion.span className="path-step" {...heroIn(0.39)}>
 							<em>Useful</em>
 							<span className="path-arrow" aria-hidden="true">
 								→
 							</span>
 							<span>Solutions</span>
-						</span>
+						</motion.span>
 					</h1>
-					<p className="hero-intro">
+					<motion.p className="hero-intro" {...heroIn(0.55)}>
 						JP Technology Development builds hardware and software alongside the
 						people closest to the problem, turning complicated work into
 						something clearer, calmer, and more useful.
-					</p>
-					<a
+					</motion.p>
+					<motion.a
 						className="text-link"
 						href="#initiatives"
 						onClick={(event) => handleNavClick(event, "initiatives")}
+						whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+						{...heroIn(0.67)}
 					>
 						Explore our work <span aria-hidden="true">↓</span>
-					</a>
+					</motion.a>
 				</div>
-				<div className="hero-visual">
+				<motion.div
+					className="hero-visual"
+					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: -20 }}
+					animate={{ opacity: 1, scale: 1, y: -20 }}
+					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+				>
 					<ProductsConceptVisual />
-				</div>
+				</motion.div>
 			</section>
 			<section className="ticker" aria-label="Company principles">
-				<div>Start with the problem</div>
-				<span className="ticker-mark" aria-hidden="true" />
-				<div>Make complexity useful</div>
-				<span className="ticker-mark" aria-hidden="true" />
-				<div>Build for the real world</div>
-				<span className="ticker-mark" aria-hidden="true" />
-				<div>Leave a clear interface</div>
+				{[
+					"Start with the problem",
+					"Make complexity useful",
+					"Build for the real world",
+					"Leave a clear interface",
+				].map((principle, index) => (
+					<Fragment key={principle}>
+						{index > 0 && <span className="ticker-mark" aria-hidden="true" />}
+						<motion.div
+							initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, margin: "-40px" }}
+							transition={{ duration: 0.5, delay: index * 0.08, ease: EASE }}
+						>
+							{principle}
+						</motion.div>
+					</Fragment>
+				))}
 			</section>
 			<section
 				className={`about section-wrap${highlightedId === "about" ? " is-highlighted" : ""}`}
 				id="about"
 			>
-				<div className="section-label">[ 01 / About ]</div>
-				<div className="about-content">
+				<Reveal className="section-label">[ 01 / About ]</Reveal>
+				<Reveal className="about-content" delay={0.1}>
 					<h2>
 						Good technology gives people room to do their{" "}
 						<em>best work.</em>
@@ -262,13 +296,13 @@ export default function Home() {
 							Start a conversation <span aria-hidden="true">↗</span>
 						</a>
 					</div>
-				</div>
+				</Reveal>
 			</section>
 			<section
 				className={`products section-wrap${highlightedId === "initiatives" ? " is-highlighted" : ""}`}
 				id="initiatives"
 			>
-				<div className="section-heading">
+				<Reveal className="section-heading">
 					<div className="section-heading-copy">
 						<div className="section-label">[ 02 / Initiatives ]</div>
 						<p>
@@ -277,12 +311,16 @@ export default function Home() {
 							Built around how people really work.
 						</p>
 					</div>
-				</div>
-				{initiatives.map((initiative) => (
-					<Link
+				</Reveal>
+				{initiatives.map((initiative, index) => (
+					<MotionLink
 						className="product-row"
 						href={`/initiatives/${initiative.slug}`}
 						key={initiative.slug}
+						initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true, margin: "-60px" }}
+						transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
 					>
 						<span className="product-number">{initiative.number}</span>
 						<h3>{initiative.title}</h3>
@@ -300,9 +338,9 @@ export default function Home() {
 						<span className="product-arrow" aria-hidden="true">
 							↗
 						</span>
-					</Link>
+					</MotionLink>
 				))}
-				<div className="products-empty-state">
+				<Reveal className="products-empty-state">
 					<span className="products-empty-mark" aria-hidden="true" />
 					<div>
 						<h3>Hard at work.</h3>
@@ -311,13 +349,13 @@ export default function Home() {
 							for the work ahead.
 						</p>
 					</div>
-				</div>
+				</Reveal>
 			</section>
 			<section
 				className={`idea section-wrap${highlightedId === "idea" ? " is-highlighted" : ""}`}
 				id="idea"
 			>
-				<div className="idea-heading">
+				<Reveal className="idea-heading">
 					<div className="section-label">[ 03 / Open brief ]</div>
 					<h2>
 						What&apos;s your
@@ -328,8 +366,8 @@ export default function Home() {
 						Bring us the stubborn workflow, the rough sketch, or the part of the
 						day that keeps asking too much of the people doing the work.
 					</p>
-				</div>
-				<div className="idea-form-wrap">
+				</Reveal>
+				<Reveal className="idea-form-wrap" delay={0.12}>
 					{submitted ? (
 						<div className="success-message">
 							<span aria-hidden="true" />
@@ -375,21 +413,21 @@ export default function Home() {
 							</button>
 						</form>
 					)}
-				</div>
+				</Reveal>
 			</section>
 			<section
 				className={`newsletter section-wrap${highlightedId === "updates" ? " is-highlighted" : ""}`}
 				id="updates"
 			>
-				<div>
+				<Reveal>
 					<div className="section-label">[ 04 / Field notes ]</div>
 					<h2>Field notes</h2>
 					<p>
 						Sign up for notes from our projects, new tools, and the ideas that
 						make it out into the world.
 					</p>
-				</div>
-				<div className="newsletter-form-wrap">
+				</Reveal>
+				<Reveal className="newsletter-form-wrap" delay={0.12}>
 					{newsletterSubmitted ? (
 						<div className="newsletter-success" role="status">
 							<span aria-hidden="true" />
@@ -433,26 +471,28 @@ export default function Home() {
 							)}
 						</form>
 					)}
-				</div>
+				</Reveal>
 			</section>
-			<footer className="site-footer section-wrap">
-				<a
-					className="wordmark"
-					href="#top"
-					onClick={(event) => handleNavClick(event, "top")}
-				>
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
-					<span>
-						Technology<span className="wordmark-dot">.</span>dev
-					</span>
-				</a>
-				<p>
-					© 2026 JP Technology Development. Better tools for difficult work.
-				</p>
-				<a href="mailto:hello@jptechnology.dev">
-					hello@jptechnology.dev <span aria-hidden="true">↗</span>
-				</a>
-			</footer>
+			<Reveal>
+				<footer className="site-footer section-wrap">
+					<a
+						className="wordmark"
+						href="#top"
+						onClick={(event) => handleNavClick(event, "top")}
+					>
+						<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+						<span>
+							Technology<span className="wordmark-dot">.</span>dev
+						</span>
+					</a>
+					<p>
+						© 2026 JP Technology Development. Better tools for difficult work.
+					</p>
+					<a href="mailto:hello@jptechnology.dev">
+						hello@jptechnology.dev <span aria-hidden="true">↗</span>
+					</a>
+				</footer>
+			</Reveal>
 		</main>
 	);
 }
