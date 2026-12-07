@@ -286,6 +286,13 @@ h2 em {
 	position: relative;
 	z-index: 1;
 }
+/* Pin the nav and hero copy to their own compositing layers so iOS
+   Safari does not blend them with the repainting hero canvas behind
+   them while scrolling (stale ghost copies). */
+.site-nav,
+.hero-copy {
+	transform: translateZ(0);
+}
 .hero-copy {
 	align-self: center;
 	padding-bottom: 22px;
