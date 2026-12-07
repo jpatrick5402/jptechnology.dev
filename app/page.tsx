@@ -38,12 +38,12 @@ export default function Home() {
 	const [highlightedId, setHighlightedId] = useState("");
 	const reduceMotion = useReducedMotion();
 
-	// shared hero entrance: rise + sharpen, staggered per element
+	// shared hero entrance: rise + fade, staggered per element.
+	// No blur filter here — animating filter makes iOS Safari paint each
+	// line twice (ghosted/doubled) until the entrance finishes.
 	const heroIn = (delay: number) => ({
-		initial: reduceMotion
-			? (false as const)
-			: { opacity: 0, y: 24, filter: "blur(6px)" },
-		animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+		initial: reduceMotion ? (false as const) : { opacity: 0, y: 24 },
+		animate: { opacity: 1, y: 0 },
 		transition: { duration: 0.7, delay, ease: EASE },
 	});
 
