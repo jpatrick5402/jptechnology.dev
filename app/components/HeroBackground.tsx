@@ -139,6 +139,20 @@ export function HeroBackground() {
 		};
 		window.addEventListener("resize", onResize);
 
+		// Pause the animation while the user is scrolling. A canvas that
+		// repaints every frame makes iOS Safari leave stale copies of the
+		// page (ghosted nav/text) behind during a scroll; it resumes
+		// shortly after the scroll settles.
+		let scrollTimer = 0;
+		const onScroll = () => {
+			stop();
+			window.clearTimeout(scrollTimer);
+			scrollTimer = window.setTimeout(() => {
+				if (!document.hidden) start();
+			}, 150);
+		};
+		window.addEventListener("scroll", onScroll, { passive: true });
+
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				if (entry.isIntersecting && !document.hidden) start();
@@ -156,7 +170,9 @@ export function HeroBackground() {
 
 		return () => {
 			stop();
+			window.clearTimeout(scrollTimer);
 			window.removeEventListener("resize", onResize);
+			window.removeEventListener("scroll", onScroll);
 			document.removeEventListener("visibilitychange", onVisibility);
 			observer.disconnect();
 		};
