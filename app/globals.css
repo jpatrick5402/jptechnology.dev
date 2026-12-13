@@ -1040,6 +1040,52 @@ h2 em {
 .about-text .submit-button {
 	margin-top: 28px;
 }
+.meet-jp {
+	border-top: 1px solid var(--line);
+	display: grid;
+	grid-template-columns: 25% 75%;
+	padding: 90px 0;
+}
+.meet-jp-content {
+	align-items: center;
+	display: grid;
+	gap: 6%;
+	grid-template-columns: minmax(220px, 340px) 1fr;
+}
+.meet-jp-photo {
+	aspect-ratio: 1;
+	border-radius: 28%;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+.meet-jp-text h2 {
+	font-size: clamp(38px, 4.5vw, 60px);
+	letter-spacing: -0.08em;
+	line-height: 0.98;
+	margin: 0 0 24px;
+}
+.meet-jp-text p {
+	font-size: 17px;
+	line-height: 1.5;
+	max-width: 480px;
+}
+.meet-jp-text p + p {
+	margin-top: 20px;
+}
+@media (max-width: 760px) {
+	.meet-jp {
+		grid-template-columns: 1fr;
+		padding: 70px 0;
+	}
+	.meet-jp-content {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+	.meet-jp-photo {
+		max-width: 280px;
+	}
+}
 .products {
 	border-top: 1px solid var(--line);
 	padding: 90px 0 90px;
