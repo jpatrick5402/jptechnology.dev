@@ -13,7 +13,7 @@ import { initiatives } from "./initiatives/data";
 
 const MotionLink = motion.create(Link);
 
-const SECTION_IDS = ["top", "about", "initiatives", "idea", "updates"];
+const SECTION_IDS = ["top", "about", "meet-jp", "initiatives", "idea", "updates"];
 
 function logClientAction(
 	action: "page_view" | "section_view",
@@ -295,6 +295,34 @@ export default function Home() {
 						>
 							Start a conversation <span aria-hidden="true">↗</span>
 						</a>
+					</div>
+				</Reveal>
+			</section>
+			<section
+				className={`meet-jp section-wrap${highlightedId === "meet-jp" ? " is-highlighted" : ""}`}
+				id="meet-jp"
+			>
+				<Reveal className="section-label">[ Meet JP ]</Reveal>
+				<Reveal className="meet-jp-content" delay={0.1}>
+					<Image
+						className="meet-jp-photo"
+						src="/jp-portrait.jpg"
+						alt="JP, founder of JP Technology Development"
+						width={900}
+						height={900}
+					/>
+					<div className="meet-jp-text">
+						<h2>Hey, I’m JP.</h2>
+						<p>
+							Your friendly neighborhood engineer. JP Technology Development
+							is my one-person shop — I design it, I build it, and if
+							something breaks, I’m the one who fixes it.
+						</p>
+						<p>
+							I build tools that genuinely help people, starting right here
+							in our community with KnowAndGo, one map for everything
+							happening locally.
+						</p>
 					</div>
 				</Reveal>
 			</section>
