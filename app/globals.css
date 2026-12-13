@@ -1077,13 +1077,20 @@ h2 em {
 	.meet-jp {
 		grid-template-columns: 1fr;
 		padding: 70px 0;
+		row-gap: 36px;
 	}
 	.meet-jp-content {
 		grid-template-columns: 1fr;
 		gap: 32px;
+		justify-items: center;
+		text-align: center;
 	}
 	.meet-jp-photo {
 		max-width: 280px;
+	}
+	.meet-jp-text p {
+		margin-left: auto;
+		margin-right: auto;
 	}
 }
 .products {
