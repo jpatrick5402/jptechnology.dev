@@ -38,6 +38,8 @@ body {
 	background: var(--paper);
 	color: var(--ink);
 	font-family: var(--display);
+	/* The hero glow layer is full-viewport width; clip any spill. */
+	overflow-x: clip;
 }
 a {
 	color: inherit;
@@ -265,15 +267,32 @@ h2 em {
 	color: var(--on-dark);
 }
 .hero {
-	background: radial-gradient(
-		560px 380px at 78% 42%,
-		color-mix(in srgb, var(--acid) 9%, transparent),
-		transparent 70%
-	);
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	min-height: 620px;
 	padding: 64px 0 48px;
+}
+/* Hero glow on a full-viewport layer, not the hero box itself: the
+   radial gradient is wider than the distance from its center to the
+   hero container's right edge, so painting it on .hero clipped the
+   fade at that edge and left a visible vertical seam in the margin.
+   Centered where 78% of the container used to put it (28% of the
+   container width right of center, capped at the 1200px layout). */
+.hero::after {
+	background: radial-gradient(
+		560px 380px at calc(50% + min(336px, calc(28vw - 20px))) 42%,
+		color-mix(in srgb, var(--acid) 9%, transparent),
+		transparent 70%
+	);
+	bottom: 0;
+	content: "";
+	left: 50%;
+	pointer-events: none;
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	width: 100vw;
+	z-index: 0;
 }
 .hero-background {
 	inset: 0;
