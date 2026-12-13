@@ -141,37 +141,120 @@ a {
 	color: var(--ink);
 	cursor: pointer;
 	display: inline-flex;
+	flex: none;
 	font-family: var(--mono);
 	font-size: 12px;
-	gap: 7px;
+	gap: 10px;
 	padding: 0;
 	text-transform: uppercase;
+}
+/* Fixed label width ("LIGHT" is the longest word) so toggling the
+   theme never changes the button's width or shifts the nav items
+   around it. */
+.theme-toggle-label {
+	flex: none;
+	text-align: left;
+	width: 5ch;
 }
 .theme-toggle-track {
 	background: var(--deep);
 	border: 1px solid var(--line);
-	border-radius: 20px;
-	display: inline-flex;
-	height: 20px;
-	padding: 2px;
-	width: 35px;
+	border-radius: 999px;
+	box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+	display: inline-block;
+	flex: none;
+	height: 28px;
+	position: relative;
+	transition:
+		background 0.35s ease,
+		border-color 0.35s ease;
+	width: 56px;
+}
+.theme-toggle:hover .theme-toggle-track {
+	border-color: color-mix(in srgb, var(--acid) 65%, var(--line));
+}
+.theme-toggle-track-icon {
+	color: color-mix(in srgb, var(--on-dark) 45%, transparent);
+	display: flex;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.theme-toggle-track-icon svg {
+	height: 12px;
+	width: 12px;
+}
+.theme-toggle-track-icon--moon {
+	left: 7px;
+}
+.theme-toggle-track-icon--sun {
+	right: 7px;
 }
 .theme-toggle-thumb {
-	align-items: center;
 	background: var(--acid);
-	border-radius: 50%;
+	border-radius: 999px;
+	box-shadow:
+		0 2px 6px rgb(0 0 0 / 0.35),
+		inset 0 1px 0 rgb(255 255 255 / 0.45);
 	color: var(--on-acid);
-	display: flex;
-	font-family: var(--display);
-	font-size: 11px;
-	height: 14px;
-	justify-content: center;
-	line-height: 1;
-	transition: transform 0.2s ease;
-	width: 14px;
+	height: 22px;
+	left: 2px;
+	position: absolute;
+	top: 50%;
+	transform: translate(0, -50%);
+	transition:
+		transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
+		width 0.25s ease,
+		box-shadow 0.35s ease;
+	width: 22px;
+}
+.theme-toggle:hover .theme-toggle-thumb {
+	box-shadow:
+		0 2px 10px color-mix(in srgb, var(--acid) 55%, transparent),
+		inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+/* The thumb stretches a little while pressed, like a native switch. */
+.theme-toggle:active .theme-toggle-thumb {
+	width: 27px;
 }
 :root[data-theme="light"] .theme-toggle-thumb {
-	transform: translateX(15px);
+	transform: translate(28px, -50%);
+}
+:root[data-theme="light"] .theme-toggle:active .theme-toggle-thumb {
+	transform: translate(23px, -50%);
+}
+.theme-toggle-thumb-icon {
+	align-items: center;
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	position: absolute;
+	transition:
+		opacity 0.3s ease,
+		transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.theme-toggle-thumb-icon svg {
+	height: 13px;
+	width: 13px;
+}
+.theme-toggle-thumb-icon--sun {
+	opacity: 0;
+	transform: rotate(-90deg) scale(0.5);
+}
+:root[data-theme="light"] .theme-toggle-thumb-icon--moon {
+	opacity: 0;
+	transform: rotate(90deg) scale(0.5);
+}
+:root[data-theme="light"] .theme-toggle-thumb-icon--sun {
+	opacity: 1;
+	transform: rotate(0deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+	.theme-toggle-track,
+	.theme-toggle-thumb,
+	.theme-toggle-thumb-icon {
+		transition: none;
+	}
 }
 .section-label {
 	color: var(--muted-strong);
