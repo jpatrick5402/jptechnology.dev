@@ -99,12 +99,12 @@ function Module({
 	const bodyMaterialRef = useRef<MeshStandardMaterial>(null);
 	const outlineMaterialRef = useRef<MeshBasicMaterial>(null);
 	const moduleRef = useRef<Group>(null);
-	const bodyTargetColor = useRef(new Color("#2f4238"));
+	const bodyTargetColor = useRef(new Color("#385344"));
 	const outlineTargetColor = useRef(new Color("#7d9280"));
 
 	useFrame((_, delta) => {
 		const blend = 1 - Math.exp(-delta * 8);
-		bodyTargetColor.current.set(selected ? "#ff765f" : "#2f4238");
+		bodyTargetColor.current.set(selected ? "#ff765f" : "#385344");
 		outlineTargetColor.current.set(selected ? "#ff765f" : "#7d9280");
 
 		bodyMaterialRef.current?.color.lerp(bodyTargetColor.current, blend);
@@ -135,11 +135,11 @@ function Module({
 				<boxGeometry args={[0.72, 0.42, 0.62]} />
 				<meshStandardMaterial
 					ref={bodyMaterialRef}
-					color="#2f4238"
+					color="#385344"
 					emissive="#7d241a"
 					emissiveIntensity={0}
-					roughness={0.5}
-					metalness={0.3}
+					roughness={0.62}
+					metalness={0.12}
 				/>
 			</mesh>
 			<mesh scale={1.04}>
@@ -210,16 +210,30 @@ export function ProductsConceptVisual() {
 			role="img"
 		>
 			<div className="products-visual-label">SYSTEM / IN DEVELOPMENT</div>
-			<Canvas camera={{ position: [0, 0, 5.9], fov: 38 }} dpr={[1, 1.5]}>
+			{/* Camera pulled back from 5.9: at that distance the outer
+			    modules reached the canvas edge as the model rotated and
+			    were visibly sliced off by it. */}
+			<Canvas camera={{ position: [0, 0, 6.7], fov: 38 }} dpr={[1, 1.5]}>
 				<ambientLight intensity={1.3} />
+				<hemisphereLight
+					args={["#f4f0e8", "#385344", 0.55]}
+				/>
 				<directionalLight
 					position={[3, 4, 5]}
-					intensity={2.2}
+					intensity={1.9}
 					color="#f4f0e8"
+				/>
+				{/* Fill from the opposite side so module faces turned away
+				    from the key light keep their shape instead of going
+				    flat black, especially on the light theme. */}
+				<directionalLight
+					position={[-4, -1, 4]}
+					intensity={0.7}
+					color="#cfe8d8"
 				/>
 				<pointLight
 					position={[-3, -2, 2]}
-					intensity={8}
+					intensity={6}
 					distance={8}
 					color="#ff765f"
 				/>
