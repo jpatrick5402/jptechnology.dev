@@ -21,6 +21,27 @@ export async function generateMetadata({
 	return {
 		title: `${note.title} | Field Notes | JP Technology`,
 		description: note.excerpt,
+		alternates: {
+			canonical: `/field-notes/${note.slug}`,
+		},
+		openGraph: {
+			title: note.title,
+			description: note.excerpt,
+			type: "article",
+			publishedTime: note.date,
+			...(note.image
+				? {
+						images: [
+							{
+								url: note.image.src,
+								width: note.image.width,
+								height: note.image.height,
+								alt: note.image.alt,
+							},
+						],
+					}
+				: {}),
+		},
 	};
 }
 
@@ -39,8 +60,33 @@ export default async function FieldNotePage({
 	const note = getFieldNote(slug);
 	if (!note) notFound();
 
+	const jsonLd = {
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: note.title,
+		description: note.excerpt,
+		datePublished: note.date,
+		author: {
+			"@type": "Person",
+			name: "Joseph Patrick",
+		},
+		publisher: {
+			"@type": "Organization",
+			name: "JP Technology Development",
+			url: "https://www.jptechnology.dev",
+		},
+		mainEntityOfPage: `https://www.jptechnology.dev/field-notes/${note.slug}`,
+		...(note.image
+			? { image: `https://www.jptechnology.dev${note.image.src}` }
+			: {}),
+	};
+
 	return (
 		<main className="product-page">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+			/>
 			<nav className="site-nav" aria-label="Main navigation">
 				<Link className="wordmark" href="/">
 					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
