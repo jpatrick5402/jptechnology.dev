@@ -247,7 +247,7 @@ export function ProductsConceptVisual() {
 				/>
 			</Canvas>
 			<div className="products-visual-caption">
-				HARDWARE / SOFTWARE / SIGNAL · DRAG / SWIPE TO ROTATE
+				HARDWARE / SOFTWARE / PEOPLE · DRAG / SWIPE TO ROTATE
 			</div>
 		</div>
 	);
