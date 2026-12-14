@@ -152,7 +152,7 @@ export default function Home() {
 					</span>
 				</a>
 				<button
-					className="mobile-menu-toggle"
+					className={`mobile-menu-toggle${isMenuOpen ? " is-open" : ""}`}
 					type="button"
 					aria-expanded={isMenuOpen}
 					aria-controls="site-navigation-links"
