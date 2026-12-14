@@ -22,6 +22,13 @@ export async function generateMetadata({
 	return {
 		title: `${initiative.title} | JP Technology`,
 		description: initiative.summary,
+		alternates: {
+			canonical: `/initiatives/${initiative.slug}`,
+		},
+		openGraph: {
+			title: `${initiative.title} | JP Technology`,
+			description: initiative.summary,
+		},
 	};
 }
 
