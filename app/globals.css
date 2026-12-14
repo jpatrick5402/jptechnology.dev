@@ -2424,3 +2424,26 @@ h2 em {
 .newsletter-latest a:hover {
 	text-decoration: underline;
 }
+.field-note-figure {
+	margin: 28px 0 8px;
+	max-width: 560px;
+}
+.field-note-figure img {
+	border: 1px solid var(--line);
+	border-radius: var(--radius-m);
+	corner-shape: squircle;
+	display: block;
+	height: auto;
+	max-width: 100%;
+	width: 100%;
+}
+.field-note-figure figcaption {
+	color: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 12px;
+	line-height: 1.5;
+	margin-top: 12px;
+}
+.product-body .field-note-figure + p {
+	margin-top: 20px;
+}
