@@ -1175,6 +1175,12 @@ h2 em {
 .meet-jp-text p + p {
 	margin-top: 20px;
 }
+.about.meet-jp {
+	border-top: 0;
+}
+.meet-jp-text .submit-button {
+	margin-top: 28px;
+}
 @media (max-width: 760px) {
 	.meet-jp {
 		grid-template-columns: 1fr;
@@ -1193,6 +1199,9 @@ h2 em {
 	.meet-jp-text p {
 		margin-left: auto;
 		margin-right: auto;
+	}
+	.about.meet-jp .section-label {
+		margin-bottom: 36px;
 	}
 }
 .products {
@@ -2348,4 +2357,93 @@ h2 em {
 	border: 0;
 	border-radius: 50%;
 	padding: 0;
+}
+
+/* Field Notes index + post */
+.product-hero h1.field-notes-title {
+	font-size: clamp(56px, 8vw, 110px);
+}
+.product-hero h1.field-note-title {
+	font-size: clamp(42px, 6vw, 76px);
+	line-height: 1.05;
+}
+.field-note-list {
+	display: grid;
+	gap: 18px;
+	max-width: 760px;
+}
+.field-note-entry {
+	border: 1px solid var(--line);
+	display: block;
+	padding: 28px;
+	transition:
+		background 0.2s ease,
+		border-color 0.2s ease;
+}
+.field-note-entry:hover {
+	border-color: var(--coral);
+}
+.field-note-date {
+	color: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 11px;
+	text-transform: uppercase;
+}
+.field-note-entry h2 {
+	font-size: clamp(26px, 3.5vw, 38px);
+	line-height: 1.15;
+	margin: 14px 0 12px;
+}
+.field-note-entry p {
+	color: var(--muted-strong);
+	font-size: 16px;
+	line-height: 1.55;
+	margin: 0 0 20px;
+}
+.field-note-read {
+	color: var(--coral);
+	font-family: var(--mono);
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.newsletter-links {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 22px;
+}
+.newsletter-latest {
+	margin: 0;
+}
+.newsletter-latest a {
+	color: var(--coral);
+	font-family: var(--mono);
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.newsletter-latest a:hover {
+	text-decoration: underline;
+}
+.field-note-figure {
+	margin: 28px 0 8px;
+	max-width: 560px;
+}
+.field-note-figure img {
+	border: 1px solid var(--line);
+	border-radius: var(--radius-m);
+	corner-shape: squircle;
+	display: block;
+	height: auto;
+	max-width: 100%;
+	width: 100%;
+}
+.field-note-figure figcaption {
+	color: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 12px;
+	line-height: 1.5;
+	margin-top: 12px;
+}
+.product-body .field-note-figure + p {
+	margin-top: 20px;
 }

@@ -10,6 +10,7 @@ import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { initiatives } from "./initiatives/data";
+import { fieldNotes } from "./field-notes/data";
 
 const MotionLink = motion.create(Link);
 
@@ -179,7 +180,7 @@ export default function Home() {
 						href="#updates"
 						onClick={(event) => handleNavClick(event, "updates")}
 					>
-						Subscribe
+						Field Notes
 					</a>
 					<ThemeToggle />
 					<a
@@ -269,62 +270,49 @@ export default function Home() {
 				))}
 			</section>
 			<section
-				className={`about section-wrap${highlightedId === "about" ? " is-highlighted" : ""}`}
+				className={`about meet-jp section-wrap${highlightedId === "about" || highlightedId === "meet-jp" ? " is-highlighted" : ""}`}
 				id="about"
 			>
 				<Reveal className="section-label">[ 01 / About ]</Reveal>
-				<Reveal className="about-content" delay={0.1}>
-					<h2>
-						Good technology gives people room to do their{" "}
-						<em>best work.</em>
-					</h2>
-					<div className="about-text">
-						<p>
-							JP Technology Development is a one-person side project — your friendly neighborhood engineer,
-							building alongside the people who live with the problem every
-							day.
-						</p>
-						<p>
-							That means listening closely, respecting real constraints, and
-							making complicated work feel more legible and less lonely.
-						</p>
-						<a
-							className="submit-button"
-							href="#idea"
-							onClick={(event) => handleNavClick(event, "idea")}
-						>
-							Start a conversation <span aria-hidden="true">↗</span>
-						</a>
-					</div>
-				</Reveal>
-			</section>
-			<section
-				className={`meet-jp section-wrap${highlightedId === "meet-jp" ? " is-highlighted" : ""}`}
-				id="meet-jp"
-			>
-				<Reveal className="section-label">[ Meet JP ]</Reveal>
-				<Reveal className="meet-jp-content" delay={0.1}>
-					<Image
-						className="meet-jp-photo"
-						src="/jp-portrait.jpg"
-						alt="JP, founder of JP Technology Development"
-						width={900}
-						height={900}
-					/>
-					<div className="meet-jp-text">
-						<h2>Hey, I’m JP.</h2>
-						<p>
-							Your friendly neighborhood engineer. JP Technology Development
-							is my one-person shop — I design it, I build it, and if
-							something breaks, I’m the one who fixes it.
-						</p>
-						<p>
-							I build tools that genuinely help people, starting right here
-							in our community with KnowAndGo, one map for everything
-							happening locally.
-						</p>
-					</div>
-				</Reveal>
+				<div id="meet-jp">
+					<Reveal className="meet-jp-content" delay={0.1}>
+						<Image
+							className="meet-jp-photo"
+							src="/jp-portrait.jpg"
+							alt="JP, founder of JP Technology Development"
+							width={900}
+							height={900}
+						/>
+						<div className="meet-jp-text">
+							<h2>Hey, I’m JP.</h2>
+							<p>
+								Your friendly neighborhood engineer. JP Technology
+								Development is my one-person shop — I design it, I build
+								it, and if something breaks, I’m the one who fixes it,
+								building alongside the people who live with the problem
+								every day.
+							</p>
+							<p>
+								Good technology gives people room to do their{" "}
+								<em>best work.</em> That means listening closely,
+								respecting real constraints, and making complicated work
+								feel more legible and less lonely.
+							</p>
+							<p>
+								I build tools that genuinely help people, starting right
+								here in our community with KnowAndGo, one map for
+								everything happening locally.
+							</p>
+							<a
+								className="submit-button"
+								href="#idea"
+								onClick={(event) => handleNavClick(event, "idea")}
+							>
+								Start a conversation <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</Reveal>
+				</div>
 			</section>
 			<section
 				className={`products section-wrap${highlightedId === "initiatives" ? " is-highlighted" : ""}`}
@@ -454,6 +442,22 @@ export default function Home() {
 						Sign up for notes from our projects, new tools, and the ideas that
 						make it out into the world.
 					</p>
+					<div className="newsletter-links">
+						{fieldNotes[0] && (
+							<p className="newsletter-latest">
+								<Link href={`/field-notes/${fieldNotes[0].slug}`}>
+									Latest note: {fieldNotes[0].title}{" "}
+									<span aria-hidden="true">↗</span>
+								</Link>
+							</p>
+						)}
+						<p className="newsletter-latest">
+							<Link href="/field-notes">
+								Browse all field notes{" "}
+								<span aria-hidden="true">↗</span>
+							</Link>
+						</p>
+					</div>
 				</Reveal>
 				<Reveal className="newsletter-form-wrap" delay={0.12}>
 					{newsletterSubmitted ? (
