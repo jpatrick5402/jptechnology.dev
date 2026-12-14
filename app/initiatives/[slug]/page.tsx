@@ -128,12 +128,16 @@ export default async function InitiativePage({
 					<>
 						<div>
 							<div className="section-label">[ Get involved ]</div>
-							<h2>Want to shape this?</h2>
+							<h2>Follow the build</h2>
 						</div>
 						<div>
-							<p>Tell us about the daily task you need help with.</p>
-							<Link className="submit-button" href="/#idea">
-								Share your idea <span aria-hidden="true">↗</span>
+							<p>
+								This one is still taking shape. Field Notes is where we
+								share progress, new tools, and the ideas that make it out
+								into the world.
+							</p>
+							<Link className="submit-button" href="/#updates">
+								Get Field Notes <span aria-hidden="true">↗</span>
 							</Link>
 						</div>
 					</>
