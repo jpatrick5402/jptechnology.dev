@@ -176,7 +176,12 @@ export default function Home() {
 					>
 						Initiatives
 					</a>
-					<Link href="/field-notes">Field Notes</Link>
+					<a
+						href="#updates"
+						onClick={(event) => handleNavClick(event, "updates")}
+					>
+						Field Notes
+					</a>
 					<ThemeToggle />
 					<a
 						className="nav-cta"
