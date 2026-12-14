@@ -1175,6 +1175,12 @@ h2 em {
 .meet-jp-text p + p {
 	margin-top: 20px;
 }
+.about.meet-jp {
+	border-top: 0;
+}
+.meet-jp-text .submit-button {
+	margin-top: 28px;
+}
 @media (max-width: 760px) {
 	.meet-jp {
 		grid-template-columns: 1fr;
@@ -1193,6 +1199,9 @@ h2 em {
 	.meet-jp-text p {
 		margin-left: auto;
 		margin-right: auto;
+	}
+	.about.meet-jp .section-label {
+		margin-bottom: 36px;
 	}
 }
 .products {
