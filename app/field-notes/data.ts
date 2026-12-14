@@ -5,6 +5,15 @@ export interface FieldNote {
 	excerpt: string;
 	tags: string[];
 	body: string[];
+	image?: {
+		src: string;
+		alt: string;
+		caption: string;
+		width: number;
+		height: number;
+		/** Render the figure after this body paragraph index. */
+		afterParagraph: number;
+	};
 }
 
 export const fieldNotes: FieldNote[] = [
@@ -24,6 +33,15 @@ export const fieldNotes: FieldNote[] = [
 			"That’s the whole idea behind KnowAndGo. Facebook, Eventbrite, Meetup, and neighbor posts, gathered into one map — local, not popular — and shaped by the neighbors who use it. If there’s a kind of event you wish was easier to find in one place, tell me. Apparently I take suggestions literally, and quickly.",
 			"— Joseph, your friendly neighborhood engineer",
 		],
+		image: {
+			src: "/field-notes/knowandgo-tags-comment-thread.jpg",
+			alt: "Screenshot of the Facebook comment thread: Amanda suggests granular tags like kid events, arts and crafts, and sports; Joseph replies that he will build it right now, then follows up the next morning that the filter tags have been added and are live.",
+			caption:
+				"The comment, the promise, and the follow-up — about eight hours apart.",
+			width: 1000,
+			height: 1169,
+			afterParagraph: 1,
+		},
 	},
 ];
 
