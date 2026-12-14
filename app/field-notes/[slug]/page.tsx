@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -72,8 +73,22 @@ export default async function FieldNotePage({
 			<section className="product-details section-wrap">
 				<div className="section-label">[ The note ]</div>
 				<div className="product-body">
-					{note.body.map((paragraph) => (
-						<p key={paragraph}>{renderParagraph(paragraph)}</p>
+					{note.body.map((paragraph, index) => (
+						<Fragment key={paragraph}>
+							<p>{renderParagraph(paragraph)}</p>
+							{note.image && note.image.afterParagraph === index && (
+								<figure className="field-note-figure">
+									<Image
+										src={note.image.src}
+										alt={note.image.alt}
+										width={note.image.width}
+										height={note.image.height}
+										sizes="(max-width: 640px) 100vw, 560px"
+									/>
+									<figcaption>{note.image.caption}</figcaption>
+								</figure>
+							)}
+						</Fragment>
 					))}
 				</div>
 			</section>
