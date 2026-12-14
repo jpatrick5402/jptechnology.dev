@@ -2397,8 +2397,14 @@ h2 em {
 	font-size: 12px;
 	text-transform: uppercase;
 }
-.newsletter-latest {
+.newsletter-links {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
 	margin-top: 22px;
+}
+.newsletter-latest {
+	margin: 0;
 }
 .newsletter-latest a {
 	color: var(--coral);
