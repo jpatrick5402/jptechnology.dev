@@ -176,12 +176,7 @@ export default function Home() {
 					>
 						Initiatives
 					</a>
-					<a
-						href="#updates"
-						onClick={(event) => handleNavClick(event, "updates")}
-					>
-						Subscribe
-					</a>
+					<Link href="/field-notes">Field Notes</Link>
 					<ThemeToggle />
 					<a
 						className="nav-cta"
@@ -455,14 +450,22 @@ export default function Home() {
 						Sign up for notes from our projects, new tools, and the ideas that
 						make it out into the world.
 					</p>
-					{fieldNotes[0] && (
+					<div className="newsletter-links">
+						{fieldNotes[0] && (
+							<p className="newsletter-latest">
+								<Link href={`/field-notes/${fieldNotes[0].slug}`}>
+									Latest note: {fieldNotes[0].title}{" "}
+									<span aria-hidden="true">↗</span>
+								</Link>
+							</p>
+						)}
 						<p className="newsletter-latest">
-							<Link href={`/field-notes/${fieldNotes[0].slug}`}>
-								Latest note: {fieldNotes[0].title}{" "}
+							<Link href="/field-notes">
+								Browse all field notes{" "}
 								<span aria-hidden="true">↗</span>
 							</Link>
 						</p>
-					)}
+					</div>
 				</Reveal>
 				<Reveal className="newsletter-form-wrap" delay={0.12}>
 					{newsletterSubmitted ? (
