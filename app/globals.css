@@ -2349,3 +2349,63 @@ h2 em {
 	border-radius: 50%;
 	padding: 0;
 }
+
+/* Field Notes index + post */
+.product-hero h1.field-notes-title {
+	font-size: clamp(56px, 8vw, 110px);
+}
+.product-hero h1.field-note-title {
+	font-size: clamp(42px, 6vw, 76px);
+	line-height: 1.05;
+}
+.field-note-list {
+	display: grid;
+	gap: 18px;
+	max-width: 760px;
+}
+.field-note-entry {
+	border: 1px solid var(--line);
+	display: block;
+	padding: 28px;
+	transition:
+		background 0.2s ease,
+		border-color 0.2s ease;
+}
+.field-note-entry:hover {
+	border-color: var(--coral);
+}
+.field-note-date {
+	color: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 11px;
+	text-transform: uppercase;
+}
+.field-note-entry h2 {
+	font-size: clamp(26px, 3.5vw, 38px);
+	line-height: 1.15;
+	margin: 14px 0 12px;
+}
+.field-note-entry p {
+	color: var(--muted-strong);
+	font-size: 16px;
+	line-height: 1.55;
+	margin: 0 0 20px;
+}
+.field-note-read {
+	color: var(--coral);
+	font-family: var(--mono);
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.newsletter-latest {
+	margin-top: 22px;
+}
+.newsletter-latest a {
+	color: var(--coral);
+	font-family: var(--mono);
+	font-size: 12px;
+	text-transform: uppercase;
+}
+.newsletter-latest a:hover {
+	text-decoration: underline;
+}
