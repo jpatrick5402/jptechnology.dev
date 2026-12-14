@@ -1597,6 +1597,8 @@ h2 em {
 		flex-wrap: wrap;
 		padding: 20px 0;
 		position: relative;
+		/* Keep the dropdown panel above the hero headline. */
+		z-index: 50;
 	}
 	.nav-links {
 		align-items: stretch;
