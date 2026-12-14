@@ -10,6 +10,7 @@ import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { initiatives } from "./initiatives/data";
+import { fieldNotes } from "./field-notes/data";
 
 const MotionLink = motion.create(Link);
 
@@ -454,6 +455,14 @@ export default function Home() {
 						Sign up for notes from our projects, new tools, and the ideas that
 						make it out into the world.
 					</p>
+					{fieldNotes[0] && (
+						<p className="newsletter-latest">
+							<Link href={`/field-notes/${fieldNotes[0].slug}`}>
+								Latest note: {fieldNotes[0].title}{" "}
+								<span aria-hidden="true">↗</span>
+							</Link>
+						</p>
+					)}
 				</Reveal>
 				<Reveal className="newsletter-form-wrap" delay={0.12}>
 					{newsletterSubmitted ? (
