@@ -265,62 +265,49 @@ export default function Home() {
 				))}
 			</section>
 			<section
-				className={`about section-wrap${highlightedId === "about" ? " is-highlighted" : ""}`}
+				className={`about meet-jp section-wrap${highlightedId === "about" || highlightedId === "meet-jp" ? " is-highlighted" : ""}`}
 				id="about"
 			>
 				<Reveal className="section-label">[ 01 / About ]</Reveal>
-				<Reveal className="about-content" delay={0.1}>
-					<h2>
-						Good technology gives people room to do their{" "}
-						<em>best work.</em>
-					</h2>
-					<div className="about-text">
-						<p>
-							JP Technology Development is a one-person side project — your friendly neighborhood engineer,
-							building alongside the people who live with the problem every
-							day.
-						</p>
-						<p>
-							That means listening closely, respecting real constraints, and
-							making complicated work feel more legible and less lonely.
-						</p>
-						<a
-							className="submit-button"
-							href="#idea"
-							onClick={(event) => handleNavClick(event, "idea")}
-						>
-							Start a conversation <span aria-hidden="true">↗</span>
-						</a>
-					</div>
-				</Reveal>
-			</section>
-			<section
-				className={`meet-jp section-wrap${highlightedId === "meet-jp" ? " is-highlighted" : ""}`}
-				id="meet-jp"
-			>
-				<Reveal className="section-label">[ Meet JP ]</Reveal>
-				<Reveal className="meet-jp-content" delay={0.1}>
-					<Image
-						className="meet-jp-photo"
-						src="/jp-portrait.jpg"
-						alt="JP, founder of JP Technology Development"
-						width={900}
-						height={900}
-					/>
-					<div className="meet-jp-text">
-						<h2>Hey, I’m JP.</h2>
-						<p>
-							Your friendly neighborhood engineer. JP Technology Development
-							is my one-person shop — I design it, I build it, and if
-							something breaks, I’m the one who fixes it.
-						</p>
-						<p>
-							I build tools that genuinely help people, starting right here
-							in our community with KnowAndGo, one map for everything
-							happening locally.
-						</p>
-					</div>
-				</Reveal>
+				<div id="meet-jp">
+					<Reveal className="meet-jp-content" delay={0.1}>
+						<Image
+							className="meet-jp-photo"
+							src="/jp-portrait.jpg"
+							alt="JP, founder of JP Technology Development"
+							width={900}
+							height={900}
+						/>
+						<div className="meet-jp-text">
+							<h2>Hey, I’m JP.</h2>
+							<p>
+								Your friendly neighborhood engineer. JP Technology
+								Development is my one-person shop — I design it, I build
+								it, and if something breaks, I’m the one who fixes it,
+								building alongside the people who live with the problem
+								every day.
+							</p>
+							<p>
+								Good technology gives people room to do their{" "}
+								<em>best work.</em> That means listening closely,
+								respecting real constraints, and making complicated work
+								feel more legible and less lonely.
+							</p>
+							<p>
+								I build tools that genuinely help people, starting right
+								here in our community with KnowAndGo, one map for
+								everything happening locally.
+							</p>
+							<a
+								className="submit-button"
+								href="#idea"
+								onClick={(event) => handleNavClick(event, "idea")}
+							>
+								Start a conversation <span aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</Reveal>
+				</div>
 			</section>
 			<section
 				className={`products section-wrap${highlightedId === "initiatives" ? " is-highlighted" : ""}`}
