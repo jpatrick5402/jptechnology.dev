@@ -29,6 +29,14 @@ export async function generateMetadata({
 		openGraph: {
 			title: `${initiative.title} | JP Technology`,
 			description: initiative.summary,
+			images: [
+				{
+					url: "/og-image.png",
+					width: 1200,
+					height: 630,
+					alt: "JP Technology — Better Tools for Difficult Work",
+				},
+			],
 		},
 	};
 }

@@ -41,7 +41,20 @@ export async function generateMetadata({
 							},
 						],
 					}
-				: {}),
+				: {
+						images: [
+							{
+								url: "/og-image.png",
+								width: 1200,
+								height: 630,
+								alt: "JP Technology — Better Tools for Difficult Work",
+							},
+						],
+					}),
+		},
+		twitter: {
+			card: "summary_large_image",
+			images: [note.image ? note.image.src : "/og-image.png"],
 		},
 	};
 }
