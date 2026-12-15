@@ -9,6 +9,23 @@ export const metadata: Metadata = {
 	title: "Field Notes | JP Technology",
 	description:
 		"Notes from our projects, new tools, and the ideas that make it out into the world.",
+	alternates: {
+		canonical: "/field-notes",
+	},
+	openGraph: {
+		url: "/field-notes",
+		title: "Field Notes | JP Technology",
+		description:
+			"Notes from our projects, new tools, and the ideas that make it out into the world.",
+		images: [
+			{
+				url: "/og-image.png",
+				width: 1200,
+				height: 630,
+				alt: "JP Technology — Better Tools for Difficult Work",
+			},
+		],
+	},
 };
 
 export default function FieldNotesPage() {
