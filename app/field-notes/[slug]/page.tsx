@@ -26,6 +26,7 @@ export async function generateMetadata({
 			canonical: `/field-notes/${note.slug}`,
 		},
 		openGraph: {
+			url: `/field-notes/${note.slug}`,
 			title: note.title,
 			description: note.excerpt,
 			type: "article",

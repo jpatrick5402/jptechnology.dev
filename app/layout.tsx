@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 	description:
 		"JP Technology builds thoughtful hardware and software with the people facing difficult, real-world problems.",
 	openGraph: {
+		url: "/",
 		siteName: "JP Technology",
 		type: "website",
 		locale: "en_US",
