@@ -1607,6 +1607,9 @@ h2 em {
 .site-footer > a:last-child {
 	color: var(--ink);
 }
+.site-footer > a:last-child:hover {
+	color: var(--coral);
+}
 @media (max-width: 760px) {
 	.section-wrap,
 	.site-nav {
