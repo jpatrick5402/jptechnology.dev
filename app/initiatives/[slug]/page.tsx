@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusPill, KnowAndGoStatus } from "../../components/StatusPill";
 import { ThemeToggle } from "../../components/ThemeToggle";
+import { SocialLinks } from "../../components/SocialLinks";
 import { AdaptiveToolsForm } from "../../components/AdaptiveToolsForm";
 import { getInitiative, initiatives } from "../data";
 
@@ -160,6 +161,7 @@ export default async function InitiativePage({
 				<p>
 					© 2026 JP Technology Development. Better tools for difficult work.
 				</p>
+				<SocialLinks />
 				<a href="mailto:hello@jptechnology.dev">
 					hello@jptechnology.dev <span aria-hidden="true">↗</span>
 				</a>
