@@ -1575,8 +1575,27 @@ h2 em {
 	align-items: center;
 	border-top: 1px solid var(--line);
 	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 28px;
 	justify-content: space-between;
 	padding: 28px 0 36px;
+}
+.social-links {
+	display: flex;
+	gap: 22px;
+}
+.social-links a {
+	align-items: center;
+	color: var(--ink);
+	display: inline-flex;
+	font-family: var(--mono);
+	font-size: 12px;
+	gap: 8px;
+	text-transform: uppercase;
+}
+.social-links svg {
+	display: block;
+	flex: none;
 }
 .site-footer p,
 .site-footer > a:last-child {
