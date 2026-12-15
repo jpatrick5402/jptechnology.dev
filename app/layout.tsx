@@ -11,9 +11,18 @@ export const metadata: Metadata = {
 		siteName: "JP Technology",
 		type: "website",
 		locale: "en_US",
+		images: [
+			{
+				url: "/og-image.png",
+				width: 1200,
+				height: 630,
+				alt: "JP Technology — Better Tools for Difficult Work",
+			},
+		],
 	},
 	twitter: {
-		card: "summary",
+		card: "summary_large_image",
+		images: ["/og-image.png"],
 	},
 };
 
