@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { SocialLinks } from "../components/SocialLinks";
 import { fieldNotes, formatFieldNoteDate } from "./data";
 
 export const metadata: Metadata = {
@@ -84,6 +85,7 @@ export default function FieldNotesPage() {
 				<p>
 					© 2026 JP Technology Development. Better tools for difficult work.
 				</p>
+				<SocialLinks />
 				<a href="mailto:hello@jptechnology.dev">
 					hello@jptechnology.dev <span aria-hidden="true">↗</span>
 				</a>

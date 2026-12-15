@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "../../components/ThemeToggle";
+import { SocialLinks } from "../../components/SocialLinks";
 import { fieldNotes, formatFieldNoteDate, getFieldNote } from "../data";
 
 export function generateStaticParams() {
@@ -168,6 +169,7 @@ export default async function FieldNotePage({
 				<p>
 					© 2026 JP Technology Development. Better tools for difficult work.
 				</p>
+				<SocialLinks />
 				<a href="mailto:hello@jptechnology.dev">
 					hello@jptechnology.dev <span aria-hidden="true">↗</span>
 				</a>

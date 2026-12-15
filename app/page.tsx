@@ -9,6 +9,7 @@ import { ProductsConceptVisual } from "./components/ProductsConceptVisual";
 import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { SocialLinks } from "./components/SocialLinks";
 import { initiatives } from "./initiatives/data";
 import { fieldNotes } from "./field-notes/data";
 
@@ -520,6 +521,7 @@ export default function Home() {
 					<p>
 						© 2026 JP Technology Development. Better tools for difficult work.
 					</p>
+					<SocialLinks />
 					<a href="mailto:hello@jptechnology.dev">
 						hello@jptechnology.dev <span aria-hidden="true">↗</span>
 					</a>

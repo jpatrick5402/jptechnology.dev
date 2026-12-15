@@ -1293,7 +1293,8 @@ h2 em {
 	display: grid;
 	gap: 26px;
 	grid-template-columns: 55px 0.9fr 1.6fr 1.3fr 24px;
-	padding: 28px 0;
+	/* Right inset keeps the hover-animated arrow off the row edge. */
+	padding: 28px 16px 28px 0;
 }
 .product-row:last-child {
 	border-bottom: 1px solid var(--line);
@@ -1575,8 +1576,27 @@ h2 em {
 	align-items: center;
 	border-top: 1px solid var(--line);
 	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 28px;
 	justify-content: space-between;
 	padding: 28px 0 36px;
+}
+.social-links {
+	display: flex;
+	gap: 22px;
+}
+.social-links a {
+	align-items: center;
+	color: var(--ink);
+	display: inline-flex;
+	font-family: var(--mono);
+	font-size: 12px;
+	gap: 8px;
+	text-transform: uppercase;
+}
+.social-links svg {
+	display: block;
+	flex: none;
 }
 .site-footer p,
 .site-footer > a:last-child {
@@ -1587,6 +1607,9 @@ h2 em {
 }
 .site-footer > a:last-child {
 	color: var(--ink);
+}
+.site-footer > a:last-child:hover {
+	color: var(--coral);
 }
 @media (max-width: 760px) {
 	.section-wrap,
@@ -1845,7 +1868,7 @@ h2 em {
 	.product-row {
 		gap: 14px;
 		grid-template-columns: 30px 1fr 25px;
-		padding: 20px 0;
+		padding: 20px 12px 20px 0;
 	}
 	.products-empty-state {
 		align-items: flex-start;
