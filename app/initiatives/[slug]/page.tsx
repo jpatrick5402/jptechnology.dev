@@ -27,6 +27,7 @@ export async function generateMetadata({
 			canonical: `/initiatives/${initiative.slug}`,
 		},
 		openGraph: {
+			url: `/initiatives/${initiative.slug}`,
 			title: `${initiative.title} | JP Technology`,
 			description: initiative.summary,
 			images: [
