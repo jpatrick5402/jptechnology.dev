@@ -229,20 +229,12 @@ export default function Home() {
 					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
 				>
 					<Image
-						className="hero-logo-img hero-logo-img--dark"
-						src="/patrick-forge-logo-dark.png"
-						alt="Patrick Forge logo: a hammer striking an anvil, with code sparks flying"
-						width={1600}
-						height={1600}
+						className="hero-logo-img"
+						src="/patrick-forge-hero-3d.webp"
+						alt="Low-poly 3D hammer striking an anvil, with code sparks flying"
+						width={1200}
+						height={1200}
 						priority
-					/>
-					<Image
-						className="hero-logo-img hero-logo-img--light"
-						src="/patrick-forge-logo-light.png"
-						alt=""
-						aria-hidden="true"
-						width={1600}
-						height={1600}
 					/>
 				</motion.div>
 			</section>
