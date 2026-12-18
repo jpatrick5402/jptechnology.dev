@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { HeroBackground } from "./components/HeroBackground";
+import { ForgeHeroVisual } from "./components/ForgeHeroVisual";
 import { ProductsConceptVisual } from "./components/ProductsConceptVisual";
 import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
@@ -228,14 +229,7 @@ export default function Home() {
 					animate={{ opacity: 1, scale: 1, y: 0 }}
 					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
 				>
-					<Image
-						className="hero-logo-img"
-						src="/patrick-forge-hero-3d.webp"
-						alt="Low-poly 3D hammer striking an anvil, with code sparks flying"
-						width={1200}
-						height={1200}
-						priority
-					/>
+					<ForgeHeroVisual />
 				</motion.div>
 			</section>
 			<section className="ticker" aria-label="Company principles">
