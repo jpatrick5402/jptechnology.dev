@@ -21,21 +21,21 @@ export async function generateMetadata({
 	const initiative = getInitiative(slug);
 	if (!initiative) return {};
 	return {
-		title: `${initiative.title} | JP Technology`,
+		title: `${initiative.title} | Patrick Forge`,
 		description: initiative.summary,
 		alternates: {
 			canonical: `/initiatives/${initiative.slug}`,
 		},
 		openGraph: {
 			url: `/initiatives/${initiative.slug}`,
-			title: `${initiative.title} | JP Technology`,
+			title: `${initiative.title} | Patrick Forge`,
 			description: initiative.summary,
 			images: [
 				{
 					url: "/og-image.png",
 					width: 1200,
 					height: 630,
-					alt: "JP Technology — Better Tools for Difficult Work",
+					alt: "Patrick Forge — Forging tech that makes a difference",
 				},
 			],
 		},
@@ -55,9 +55,9 @@ export default async function InitiativePage({
 		<main className="product-page">
 			<nav className="site-nav" aria-label="Main navigation">
 				<Link className="wordmark" href="/">
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
-						Technology<span className="wordmark-dot">.</span>dev
+						Patrick<span className="wordmark-dot"> </span>Forge
 					</span>
 				</Link>
 				<ThemeToggle />
@@ -162,17 +162,17 @@ export default async function InitiativePage({
 			</section>
 			<footer className="site-footer section-wrap">
 				<Link className="wordmark" href="/">
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
-						Technology<span className="wordmark-dot">.</span>dev
+						Patrick<span className="wordmark-dot"> </span>Forge
 					</span>
 				</Link>
 				<p>
-					© 2026 JP Technology Development. Better tools for difficult work.
+					© 2026 Patrick Forge. Forging tech that makes a difference.
 				</p>
 				<SocialLinks />
-				<a href="mailto:hello@jptechnology.dev">
-					hello@jptechnology.dev <span aria-hidden="true">↗</span>
+				<a href="mailto:hello@patrickforge.dev">
+					hello@patrickforge.dev <span aria-hidden="true">↗</span>
 				</a>
 			</footer>
 		</main>

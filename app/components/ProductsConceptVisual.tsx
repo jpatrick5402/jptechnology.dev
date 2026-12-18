@@ -209,7 +209,6 @@ export function ProductsConceptVisual() {
 			aria-label="Conceptual model of people, problems, and useful tools"
 			role="img"
 		>
-			<div className="products-visual-label">SYSTEM / IN DEVELOPMENT</div>
 			{/* Camera pulled back from 5.9: at that distance the outer
 			    modules reached the canvas edge as the model rotated and
 			    were visibly sliced off by it. */}
@@ -246,9 +245,6 @@ export function ProductsConceptVisual() {
 					autoRotateSpeed={0.5}
 				/>
 			</Canvas>
-			<div className="products-visual-caption">
-				HARDWARE / SOFTWARE / PEOPLE · DRAG / SWIPE TO ROTATE
-			</div>
 		</div>
 	);
 }

@@ -144,12 +144,12 @@ export default function Home() {
 				<a
 					className="wordmark"
 					href="#top"
-					aria-label="JP Technology home"
+					aria-label="Patrick Forge home"
 					onClick={(event) => handleNavClick(event, "top")}
 				>
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
-						Technology<span className="wordmark-dot">.</span>dev
+						Patrick<span className="wordmark-dot"> </span>Forge
 					</span>
 				</a>
 				<button
@@ -200,34 +200,15 @@ export default function Home() {
 				<HeroBackground />
 				<div className="hero-copy">
 					<motion.p className="eyebrow" {...heroIn(0.05)}>
-						<span className="live-dot" /> For people doing work that does not
-						fit a template.
+						<span className="live-dot" /> Hardware · Software · People
 					</motion.p>
 					<h1>
 						<motion.span className="path-step" {...heroIn(0.15)}>
-							<em>Real</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>People</span>
-						</motion.span>
-						<motion.span className="path-step" {...heroIn(0.27)}>
-							<em>Tough</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>Problems</span>
-						</motion.span>
-						<motion.span className="path-step" {...heroIn(0.39)}>
-							<em>Useful</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>Solutions</span>
+							Forging <em>tech</em> that makes a difference
 						</motion.span>
 					</h1>
 					<motion.p className="hero-intro" {...heroIn(0.55)}>
-						JP Technology Development builds hardware and software alongside the
+						Patrick Forge builds hardware and software alongside the
 						people closest to the problem, turning complicated work into
 						something clearer, calmer, and more useful.
 					</motion.p>
@@ -242,12 +223,27 @@ export default function Home() {
 					</motion.a>
 				</div>
 				<motion.div
-					className="hero-visual"
-					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: -20 }}
-					animate={{ opacity: 1, scale: 1, y: -20 }}
+					className="hero-logo"
+					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
+					animate={{ opacity: 1, scale: 1, y: 0 }}
 					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
 				>
-					<ProductsConceptVisual />
+					<Image
+						className="hero-logo-img hero-logo-img--dark"
+						src="/patrick-forge-logo-dark.png"
+						alt="Patrick Forge logo: a hammer striking an anvil, with code sparks flying"
+						width={1600}
+						height={1600}
+						priority
+					/>
+					<Image
+						className="hero-logo-img hero-logo-img--light"
+						src="/patrick-forge-logo-light.png"
+						alt=""
+						aria-hidden="true"
+						width={1600}
+						height={1600}
+					/>
 				</motion.div>
 			</section>
 			<section className="ticker" aria-label="Company principles">
@@ -280,15 +276,15 @@ export default function Home() {
 						<Image
 							className="meet-jp-photo"
 							src="/jp-portrait.jpg"
-							alt="JP, founder of JP Technology Development"
+							alt="Joseph Patrick, founder of Patrick Forge"
 							width={900}
 							height={900}
 						/>
 						<div className="meet-jp-text">
-							<h2>Hey, I’m JP.</h2>
+							<h2>Hey, I’m Joseph.</h2>
 							<p>
-								Your friendly neighborhood engineer. JP Technology
-								Development is my one-person shop — I design it, I build
+								Your friendly neighborhood engineer. Patrick Forge
+								is my one-person shop — I design it, I build
 								it, and if something breaks, I’m the one who fixes it,
 								building alongside the people who live with the problem
 								every day.
@@ -359,13 +355,14 @@ export default function Home() {
 				))}
 				<Reveal className="products-empty-state">
 					<span className="products-empty-mark" aria-hidden="true" />
-					<div>
+					<div className="products-empty-copy">
 						<h3>Hard at work.</h3>
 						<p>
 							More initiatives are on the way. We are building the right things
 							for the work ahead.
 						</p>
 					</div>
+					<ProductsConceptVisual />
 				</Reveal>
 			</section>
 			<section
@@ -513,17 +510,17 @@ export default function Home() {
 						href="#top"
 						onClick={(event) => handleNavClick(event, "top")}
 					>
-						<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+						<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 						<span>
-							Technology<span className="wordmark-dot">.</span>dev
+							Patrick<span className="wordmark-dot"> </span>Forge
 						</span>
 					</a>
 					<p>
-						© 2026 JP Technology Development. Better tools for difficult work.
+						© 2026 Patrick Forge. Forging tech that makes a difference.
 					</p>
 					<SocialLinks />
-					<a href="mailto:hello@jptechnology.dev">
-						hello@jptechnology.dev <span aria-hidden="true">↗</span>
+					<a href="mailto:hello@patrickforge.dev">
+						hello@patrickforge.dev <span aria-hidden="true">↗</span>
 					</a>
 				</footer>
 			</Reveal>
