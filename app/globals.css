@@ -421,15 +421,6 @@ h2 em {
 	height: auto;
 	width: 100%;
 }
-.hero-logo-img--light {
-	display: none;
-}
-:root[data-theme="light"] .hero-logo-img--dark {
-	display: none;
-}
-:root[data-theme="light"] .hero-logo-img--light {
-	display: block;
-}
 .circuit-board {
 	background: var(--deep);
 	border: 1px solid #34453d;
