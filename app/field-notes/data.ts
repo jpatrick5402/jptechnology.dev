@@ -18,6 +18,31 @@ export interface FieldNote {
 
 export const fieldNotes: FieldNote[] = [
 	{
+		slug: "patrick-forge-rename",
+		title: "JP Technology Development is now Patrick Forge",
+		date: "2026-12-18",
+		excerpt:
+			"Same person, same work, new name: Patrick Forge — forging tech that makes a difference. Here's why I renamed the shop.",
+		tags: ["Patrick Forge", "Announcements"],
+		body: [
+			"Quick name change: JP Technology Development is now Patrick Forge — *Forging tech that makes a difference.*",
+			"Same person, same work. KnowAndGo, these Field Notes, and building tools alongside the people closest to the problem — none of that changes. The new home is patrickforge.dev, old links redirect, and you can reach me at hello@patrickforge.dev.",
+			"Why the change? I wanted a name that's clean, clear, and memorable — one that won't get misunderstood when told over the dinner table, and that someone would be proud to wear on a shirt. \"JP Technology Development\" described what I do, but nobody was ever going to repeat it correctly.",
+			"Patrick Forge sounds like what I actually do. A forge is where raw material gets worked into something useful, by hand, one piece at a time. That's the job: take a real problem, heat it up, hammer on it until it fits the person who has it. Hardware, software, people — in that order of operations, people come first.",
+			"The anvil in the new logo has circuit traces running through it and code bursting off the strike point. That's the whole idea in one picture: old-fashioned craftsmanship, modern tools.",
+			"Thanks for following along. More Field Notes soon — and if there's a problem you wish someone would forge a tool for, tell me.",
+			"— Joseph, your friendly neighborhood engineer",
+		],
+		image: {
+			src: "/patrick-forge-mark.png",
+			alt: "The Patrick Forge mark: an anvil outline with circuit traces inside it.",
+			caption: "The new mark — an anvil with circuitry running through it.",
+			width: 512,
+			height: 512,
+			afterParagraph: 3,
+		},
+	},
+	{
 		slug: "knowandgo-tags-overnight",
 		title: "A comment at 10:35 p.m. A feature by 6:35 a.m.",
 		date: "2026-12-14",
