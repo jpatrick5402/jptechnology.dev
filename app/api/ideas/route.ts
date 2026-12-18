@@ -35,10 +35,10 @@ export async function POST(request: Request) {
 		const resend = new Resend(apiKey);
 		const { error } = await resend.emails.send({
 			from: fromAddress,
-			to: ["hello@jptechnology.dev"],
+			to: ["hello@patrickforge.dev"],
 			replyTo: email,
-			subject: "New technology idea for JP Technology",
-			text: `A new idea was submitted through jptechnology.dev.\n\nFrom: ${email}\n\nIdea:\n${idea}`,
+			subject: "New technology idea for Patrick Forge",
+			text: `A new idea was submitted through patrickforge.dev.\n\nFrom: ${email}\n\nIdea:\n${idea}`,
 		});
 		if (error) throw new Error(error.message);
 		await logSiteAction(request, "idea_submit", "Submitted a technology idea");
