@@ -1,6 +1,6 @@
-# jptechnology.dev
+# Patrick Forge
 
-A repository for the JP Technology Development (a sole proprietorship — not yet an LLC) website
+A repository for the Patrick Forge (a sole proprietorship — not yet an LLC) website. Canonical domain move to patrickforge.dev pending; site still served from jptechnology.dev.
 
 ## Environment
 
