@@ -97,9 +97,12 @@ a {
 	letter-spacing: -0.04em;
 }
 .wordmark-mark {
-	border-radius: 50%;
+	background: #132924;
+	border-radius: 22.37%;
 	display: block;
 	height: 28px;
+	object-fit: cover;
+	overflow: hidden;
 	width: 28px;
 }
 .wordmark-dot {
