@@ -1289,16 +1289,16 @@ h2 em {
 	border-top: 1px solid var(--line);
 	display: flex;
 	gap: 26px;
-	padding: 42px 0 10px;
+	padding: 22px 0 0;
 }
 .products-empty-copy {
 	flex: 1;
 }
 .products-empty-state .products-heading-visual {
-	height: min(22vw, 220px);
+	height: min(16vw, 150px);
 	margin-left: auto;
-	min-height: 190px;
-	width: min(22vw, 220px);
+	min-height: 130px;
+	width: min(16vw, 150px);
 }
 .products-empty-mark {
 	color: var(--coral);
@@ -1900,13 +1900,13 @@ h2 em {
 		align-items: flex-start;
 		flex-wrap: wrap;
 		gap: 16px;
-		padding: 30px 0 4px;
+		padding: 18px 0 0;
 	}
 	.products-empty-state .products-heading-visual {
-		height: 220px;
-		margin: 12px auto 0;
+		height: 150px;
+		margin: 4px auto 0;
 		min-height: 0;
-		width: min(100%, 280px);
+		width: min(100%, 200px);
 	}
 	.products-empty-state h3 {
 		font-size: 26px;
