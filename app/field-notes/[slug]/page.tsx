@@ -88,11 +88,11 @@ export default async function FieldNotePage({
 		publisher: {
 			"@type": "Organization",
 			name: "Patrick Forge",
-			url: "https://www.jptechnology.dev",
+			url: "https://patrickforge.dev",
 		},
-		mainEntityOfPage: `https://www.jptechnology.dev/field-notes/${note.slug}`,
+		mainEntityOfPage: `https://patrickforge.dev/field-notes/${note.slug}`,
 		...(note.image
-			? { image: `https://www.jptechnology.dev${note.image.src}` }
+			? { image: `https://patrickforge.dev${note.image.src}` }
 			: {}),
 	};
 

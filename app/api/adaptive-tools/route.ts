@@ -50,10 +50,10 @@ export async function POST(request: Request) {
 		const resend = new Resend(apiKey);
 		const { error } = await resend.emails.send({
 			from: fromAddress,
-			to: ["accessibility@jptechnology.dev"],
+			to: ["accessibility@patrickforge.dev"],
 			replyTo: email,
-			subject: "Adaptive Tools inquiry from jptechnology.dev",
-			text: `A new Adaptive Tools inquiry was submitted through jptechnology.dev.\n\nName: ${name || "(not given)"}\nEmail: ${email}\n\nMessage:\n${message}`,
+			subject: "Adaptive Tools inquiry from patrickforge.dev",
+			text: `A new Adaptive Tools inquiry was submitted through patrickforge.dev.\n\nName: ${name || "(not given)"}\nEmail: ${email}\n\nMessage:\n${message}`,
 		});
 		if (error) throw new Error(error.message);
 		await logSiteAction(
