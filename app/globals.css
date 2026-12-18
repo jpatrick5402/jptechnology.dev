@@ -327,10 +327,20 @@ h2 em {
 	font-weight: 400;
 	letter-spacing: -0.09em;
 }
+.hero h1 {
+	font-size: clamp(60px, 7.8vw, 118px);
+}
+.hero .eyebrow {
+	font-size: 13px;
+}
 .hero-intro {
-	font-size: 17px;
-	line-height: 1.45;
-	max-width: 480px;
+	font-size: 19px;
+	line-height: 1.5;
+	max-width: 560px;
+}
+.hero .text-link {
+	font-size: 13px;
+	padding: 14px 18px;
 }
 .text-link {
 	align-items: center;
@@ -362,8 +372,8 @@ h2 em {
 .hero {
 	align-items: center;
 	display: grid;
-	gap: 32px;
-	grid-template-columns: 0.9fr 1.1fr;
+	gap: 40px;
+	grid-template-columns: 1.15fr 0.85fr;
 	min-height: 620px;
 	padding: 64px 0 56px;
 }
@@ -412,7 +422,7 @@ h2 em {
 }
 .hero-logo {
 	justify-self: center;
-	width: min(52vw, 640px);
+	width: min(42vw, 500px);
 }
 .hero-logo-img {
 	border: 1px solid var(--line);
@@ -1767,7 +1777,7 @@ h2 em {
 	}
 	.hero-logo {
 		margin: 36px auto 0;
-		width: min(92vw, 480px);
+		width: min(88vw, 420px);
 	}
 	.hero-copy {
 		padding-top: 12px;
@@ -1781,8 +1791,11 @@ h2 em {
 		font-size: 0.31em;
 		line-height: 1.15;
 	}
+	.hero h1 {
+		font-size: clamp(48px, 13.5vw, 72px);
+	}
 	.hero-intro {
-		font-size: 16px;
+		font-size: 17px;
 	}
 	.hero-art {
 		height: 350px;
