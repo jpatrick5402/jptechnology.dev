@@ -6,7 +6,7 @@ import { SocialLinks } from "../components/SocialLinks";
 import { fieldNotes, formatFieldNoteDate } from "./data";
 
 export const metadata: Metadata = {
-	title: "Field Notes | JP Technology",
+	title: "Field Notes | Patrick Forge",
 	description:
 		"Notes from our projects, new tools, and the ideas that make it out into the world.",
 	alternates: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 	},
 	openGraph: {
 		url: "/field-notes",
-		title: "Field Notes | JP Technology",
+		title: "Field Notes | Patrick Forge",
 		description:
 			"Notes from our projects, new tools, and the ideas that make it out into the world.",
 		images: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 				url: "/og-image.png",
 				width: 1200,
 				height: 630,
-				alt: "JP Technology — Better Tools for Difficult Work",
+				alt: "Patrick Forge — Forging tech that makes a difference",
 			},
 		],
 	},
@@ -33,9 +33,9 @@ export default function FieldNotesPage() {
 		<main className="product-page">
 			<nav className="site-nav" aria-label="Main navigation">
 				<Link className="wordmark" href="/">
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
-						Technology<span className="wordmark-dot">.</span>dev
+						Patrick<span className="wordmark-dot"> </span>Forge
 					</span>
 				</Link>
 				<ThemeToggle />
@@ -94,17 +94,17 @@ export default function FieldNotesPage() {
 			</section>
 			<footer className="site-footer section-wrap">
 				<Link className="wordmark" href="/">
-					<Image src="/logo-mark.png" alt="JP Technology Development logo" width={28} height={28} className="wordmark-mark" priority />
+					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
-						Technology<span className="wordmark-dot">.</span>dev
+						Patrick<span className="wordmark-dot"> </span>Forge
 					</span>
 				</Link>
 				<p>
-					© 2026 JP Technology Development. Better tools for difficult work.
+					© 2026 Patrick Forge. Forging tech that makes a difference.
 				</p>
 				<SocialLinks />
-				<a href="mailto:hello@jptechnology.dev">
-					hello@jptechnology.dev <span aria-hidden="true">↗</span>
+				<a href="mailto:hello@patrickforge.dev">
+					hello@patrickforge.dev <span aria-hidden="true">↗</span>
 				</a>
 			</footer>
 		</main>
