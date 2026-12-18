@@ -350,10 +350,12 @@ h2 em {
 	color: var(--on-dark);
 }
 .hero {
+	align-items: center;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	gap: 48px;
+	grid-template-columns: 1.05fr 0.95fr;
 	min-height: 620px;
-	padding: 64px 0 48px;
+	padding: 64px 0 56px;
 }
 /* Hero glow on a full-viewport layer, not the hero box itself: the
    radial gradient is wider than the distance from its center to the
@@ -384,7 +386,7 @@ h2 em {
 	z-index: 0;
 }
 .hero-copy,
-.hero-visual {
+.hero-logo {
 	position: relative;
 	z-index: 1;
 }
@@ -396,19 +398,27 @@ h2 em {
 	transform: translateZ(0);
 }
 .hero-copy {
-	align-self: center;
 	padding-bottom: 22px;
 }
-.hero-visual {
-	align-items: center;
-	display: flex;
-	justify-content: center;
-	transform: translateY(-20px);
+.hero-logo {
+	justify-self: center;
+	width: min(42vw, 500px);
 }
-.hero-visual .products-heading-visual {
-	height: min(45vw, 520px);
-	min-height: 420px;
-	width: min(45vw, 520px);
+.hero-logo-img {
+	border: 1px solid var(--line);
+	border-radius: 24px;
+	display: block;
+	height: auto;
+	width: 100%;
+}
+.hero-logo-img--light {
+	display: none;
+}
+:root[data-theme="light"] .hero-logo-img--dark {
+	display: none;
+}
+:root[data-theme="light"] .hero-logo-img--light {
+	display: block;
 }
 .circuit-board {
 	background: var(--deep);
@@ -1209,6 +1219,7 @@ h2 em {
 	padding: 90px 0 90px;
 }
 .section-heading {
+	align-items: center;
 	display: flex;
 	gap: 40px;
 	justify-content: space-between;
@@ -1227,10 +1238,11 @@ h2 em {
 	text-align: left;
 }
 .products-heading-visual {
-	height: min(30vw, 320px);
-	min-height: 250px;
+	flex: none;
+	height: min(28vw, 280px);
+	min-height: 240px;
 	position: relative;
-	width: min(30vw, 320px);
+	width: min(28vw, 280px);
 }
 .products-heading-visual canvas {
 	cursor: grab;
@@ -1745,7 +1757,11 @@ h2 em {
 	.hero {
 		display: block;
 		min-height: auto;
-		padding: 34px 0 36px;
+		padding: 34px 0 44px;
+	}
+	.hero-logo {
+		margin: 36px auto 0;
+		width: min(88vw, 420px);
 	}
 	.hero-copy {
 		padding-top: 12px;
@@ -1765,15 +1781,6 @@ h2 em {
 	.hero-art {
 		height: 350px;
 		margin-top: 60px;
-	}
-	.hero-visual {
-		margin-top: 8px;
-		transform: none;
-	}
-	.hero-visual .products-heading-visual {
-		height: min(88vw, 360px);
-		min-height: 320px;
-		width: min(88vw, 360px);
 	}
 	.circuit-board {
 		height: 350px;
@@ -1861,9 +1868,9 @@ h2 em {
 	}
 	.products-heading-visual {
 		height: 260px;
-		margin-top: 28px;
+		margin: 28px auto 0;
 		min-height: 0;
-		width: 100%;
+		width: min(100%, 320px);
 	}
 	.product-row {
 		gap: 14px;
