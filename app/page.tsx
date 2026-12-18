@@ -325,7 +325,6 @@ export default function Home() {
 							Built around how people really work.
 						</p>
 					</div>
-					<ProductsConceptVisual />
 				</Reveal>
 				{initiatives.map((initiative, index) => (
 					<MotionLink
@@ -357,13 +356,14 @@ export default function Home() {
 				))}
 				<Reveal className="products-empty-state">
 					<span className="products-empty-mark" aria-hidden="true" />
-					<div>
+					<div className="products-empty-copy">
 						<h3>Hard at work.</h3>
 						<p>
 							More initiatives are on the way. We are building the right things
 							for the work ahead.
 						</p>
 					</div>
+					<ProductsConceptVisual />
 				</Reveal>
 			</section>
 			<section
