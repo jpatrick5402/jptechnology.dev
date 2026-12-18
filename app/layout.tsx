@@ -4,12 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://www.jptechnology.dev"),
-	title: "JP Technology | Better Tools for Difficult Work",
+	title: "Patrick Forge | Forging tech that makes a difference",
 	description:
-		"JP Technology builds thoughtful hardware and software with the people facing difficult, real-world problems.",
+		"Patrick Forge builds thoughtful hardware and software with the people facing difficult, real-world problems.",
 	openGraph: {
 		url: "/",
-		siteName: "JP Technology",
+		siteName: "Patrick Forge",
 		type: "website",
 		locale: "en_US",
 		images: [
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 				url: "/og-image.png",
 				width: 1200,
 				height: 630,
-				alt: "JP Technology — Better Tools for Difficult Work",
+				alt: "Patrick Forge — Forging tech that makes a difference",
 			},
 		],
 	},
