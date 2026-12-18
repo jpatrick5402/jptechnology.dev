@@ -223,14 +223,6 @@ export default function Home() {
 						Explore our work <span aria-hidden="true">↓</span>
 					</motion.a>
 				</div>
-				<motion.div
-					className="hero-visual"
-					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: -20 }}
-					animate={{ opacity: 1, scale: 1, y: -20 }}
-					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
-				>
-					<ProductsConceptVisual />
-				</motion.div>
 			</section>
 			<section className="ticker" aria-label="Company principles">
 				{[
@@ -310,6 +302,7 @@ export default function Home() {
 							Built around how people really work.
 						</p>
 					</div>
+					<ProductsConceptVisual />
 				</Reveal>
 				{initiatives.map((initiative, index) => (
 					<MotionLink
