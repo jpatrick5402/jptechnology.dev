@@ -121,7 +121,7 @@ export function EngineeringArchitectureDiagram() {
 	return (
 		<div
 			className={`engineering-diagram${isPulsed ? " is-pulsed" : ""}`}
-			aria-label="JP Technology engineering architecture"
+			aria-label="Patrick Forge engineering architecture"
 			role="group"
 			style={diagramStyle}
 		>
@@ -145,11 +145,11 @@ export function EngineeringArchitectureDiagram() {
 					className="architecture-core"
 					ref={coreRef}
 					type="button"
-					aria-label="Pulse the JP Technology Development system"
+					aria-label="Pulse the Patrick Forge system"
 					onClick={pulseSystem}
 					whileTap={reduceMotion ? undefined : { scale: 0.97 }}
 				>
-					<strong>JP Technology Development</strong>
+					<strong>Patrick Forge</strong>
 				</motion.button>
 			</div>
 			<div className="architecture-footer">
