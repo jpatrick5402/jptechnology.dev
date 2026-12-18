@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
 			allow: "/",
 			disallow: "/api/",
 		},
-		sitemap: "https://www.jptechnology.dev/sitemap.xml",
+		sitemap: "https://patrickforge.dev/sitemap.xml",
 	};
 }
