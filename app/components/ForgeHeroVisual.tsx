@@ -185,7 +185,7 @@ function Trace({ from, to, color }: { from: Vec3; to: Vec3; color: string }) {
 			direction.clone().normalize(),
 		);
 		const position = a.add(b).multiplyScalar(0.5);
-		position.z += 0.008;
+		position.z += Math.sign(position.z || 1) * 0.008;
 		return { position, quaternion, length };
 	}, [from, to]);
 	return (
@@ -196,7 +196,7 @@ function Trace({ from, to, color }: { from: Vec3; to: Vec3; color: string }) {
 	);
 }
 
-/* Flat circuit node disc seated on the front surface, half-embedded. */
+/* Flat circuit node disc seated on a face surface, half-embedded. */
 function CircuitNode({ position, color, emissive }: { position: Vec3; color: string; emissive: string }) {
 	return (
 		<mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
@@ -205,6 +205,79 @@ function CircuitNode({ position, color, emissive }: { position: Vec3; color: str
 		</mesh>
 	);
 }
+
+/* Small neutral endpoint pad where a branch trace terminates. */
+function CircuitPad({ position, color }: { position: Vec3; color: string }) {
+	return (
+		<mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
+			<cylinderGeometry args={[0.045, 0.045, 0.04, 12]} />
+			<meshBasicMaterial color={color} />
+		</mesh>
+	);
+}
+
+/*
+ * Circuit networks for both faces. Every waypoint z is the actual
+ * front/back plane depth at that height (body/waist/flare/base, with
+ * step waypoints at ledges), so traces contact the anvil throughout.
+ * Sparse orthogonal runs: one acid + one coral node per face, branch
+ * traces ending in small neutral pads.
+ */
+const FRONT_TRACES: [Vec3, Vec3][] = [
+	// Main run: acid node -> waist -> flare -> coral node
+	[[0.18, 0.2, 0.328], [0.18, -0.175, 0.26]],
+	[[0.18, -0.175, 0.26], [0.18, -0.34, 0.24]],
+	[[0.18, -0.34, 0.24], [0.52, -0.34, 0.24]],
+	[[0.52, -0.34, 0.24], [0.52, -0.58, 0.231]],
+	[[0.52, -0.58, 0.231], [0.52, -0.88, 0.323]],
+	[[0.52, -0.88, 0.323], [0.68, -0.88, 0.323]],
+	// Branch: acid node left across the body, down, back in
+	[[0.18, 0.2, 0.328], [-0.18, 0.2, 0.328]],
+	[[-0.18, 0.2, 0.328], [-0.18, -0.05, 0.289]],
+	[[-0.18, -0.05, 0.289], [0.02, -0.05, 0.289]],
+	// Branch: main run right across the body, up toward the face
+	[[0.18, 0.05, 0.301], [0.78, 0.05, 0.301]],
+	[[0.78, 0.05, 0.301], [0.78, 0.28, 0.343]],
+	// Branch: waist run down to the flare ledge, left
+	[[0.35, -0.34, 0.24], [0.35, -0.58, 0.231]],
+	[[0.35, -0.58, 0.231], [0.05, -0.58, 0.231]],
+	// Branch: coral node down over the base ledge, left along the base
+	[[0.68, -0.88, 0.323], [0.68, -1.0, 0.36]],
+	[[0.68, -1.0, 0.36], [0.68, -1.02, 0.42]],
+	[[0.68, -1.02, 0.42], [0.68, -1.12, 0.455]],
+	[[0.68, -1.12, 0.455], [0.1, -1.12, 0.455]],
+];
+const BACK_TRACES: [Vec3, Vec3][] = [
+	// Main run mirrored: acid node -> waist -> flare -> coral node
+	[[0.6, 0.2, -0.328], [0.6, -0.175, -0.26]],
+	[[0.6, -0.175, -0.26], [0.6, -0.34, -0.24]],
+	[[0.6, -0.34, -0.24], [0.3, -0.34, -0.24]],
+	[[0.3, -0.34, -0.24], [0.3, -0.58, -0.231]],
+	[[0.3, -0.58, -0.231], [0.3, -0.88, -0.323]],
+	[[0.3, -0.88, -0.323], [0.08, -0.88, -0.323]],
+	// Branch: main run left across the body, up toward the face
+	[[0.6, 0.05, -0.301], [0.05, 0.05, -0.301]],
+	[[0.05, 0.05, -0.301], [0.05, 0.28, -0.343]],
+	// Branch: waist run down to the flare ledge, right
+	[[0.45, -0.34, -0.24], [0.45, -0.58, -0.231]],
+	[[0.45, -0.58, -0.231], [0.62, -0.58, -0.231]],
+	// Branch: coral node down over the base ledge, right along the base
+	[[0.08, -0.88, -0.323], [0.08, -1.0, -0.36]],
+	[[0.08, -1.0, -0.36], [0.08, -1.02, -0.42]],
+	[[0.08, -1.02, -0.42], [0.08, -1.12, -0.455]],
+	[[0.08, -1.12, -0.455], [0.75, -1.12, -0.455]],
+];
+const FRONT_PADS: Vec3[] = [
+	[0.02, -0.05, 0.297],
+	[0.78, 0.28, 0.351],
+	[0.05, -0.58, 0.239],
+	[0.1, -1.12, 0.463],
+];
+const BACK_PADS: Vec3[] = [
+	[0.05, 0.28, -0.351],
+	[0.62, -0.58, -0.239],
+	[0.75, -1.12, -0.463],
+];
 
 const SPARKS: {
 	position: [number, number, number];
@@ -299,21 +372,24 @@ function ForgeModel({ light }: { light: boolean }) {
 			<Part geometry={parts.foot} position={[-0.32, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
 			<Part geometry={parts.foot} position={[0.88, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
 
-			{/*
-				Clean orthogonal circuit inlay seated on the front surface:
-				every waypoint's z is the actual front-plane depth at that
-				height (body/waist/flare), with a step waypoint at the
-				body-to-waist ledge, so traces contact the anvil throughout.
-				One acid node, one coral node.
-			*/}
-			<Trace from={[0.18, 0.2, 0.328]} to={[0.18, -0.175, 0.26]} color={light ? "#7fae8f" : CIRCUIT} />
-			<Trace from={[0.18, -0.175, 0.26]} to={[0.18, -0.34, 0.24]} color={light ? "#7fae8f" : CIRCUIT} />
-			<Trace from={[0.18, -0.34, 0.24]} to={[0.52, -0.34, 0.24]} color={light ? "#7fae8f" : CIRCUIT} />
-			<Trace from={[0.52, -0.34, 0.24]} to={[0.52, -0.58, 0.231]} color={light ? "#7fae8f" : CIRCUIT} />
-			<Trace from={[0.52, -0.58, 0.231]} to={[0.52, -0.88, 0.323]} color={light ? "#7fae8f" : CIRCUIT} />
-			<Trace from={[0.52, -0.88, 0.323]} to={[0.68, -0.88, 0.323]} color={light ? "#7fae8f" : CIRCUIT} />
+			{/* Circuitry on both faces: sparse orthogonal inlay seated
+			    flush on the front and back surfaces (see trace tables). */}
+			{FRONT_TRACES.map(([from, to], i) => (
+				<Trace key={`front-${i}`} from={from} to={to} color={light ? "#7fae8f" : CIRCUIT} />
+			))}
+			{BACK_TRACES.map(([from, to], i) => (
+				<Trace key={`back-${i}`} from={from} to={to} color={light ? "#7fae8f" : CIRCUIT} />
+			))}
+			{FRONT_PADS.map((position, i) => (
+				<CircuitPad key={`front-pad-${i}`} position={position} color={light ? "#7fae8f" : CIRCUIT} />
+			))}
+			{BACK_PADS.map((position, i) => (
+				<CircuitPad key={`back-pad-${i}`} position={position} color={light ? "#7fae8f" : CIRCUIT} />
+			))}
 			<CircuitNode position={[0.18, 0.2, 0.336]} color={ACID} emissive="#7d941f" />
 			<CircuitNode position={[0.68, -0.88, 0.331]} color={CORAL} emissive="#8a2c1e" />
+			<CircuitNode position={[0.6, 0.2, -0.336]} color={ACID} emissive="#7d941f" />
+			<CircuitNode position={[0.08, -0.88, -0.331]} color={CORAL} emissive="#8a2c1e" />
 
 			{/*
 				Hammer built on perpendicular axes by construction: in local
@@ -396,7 +472,7 @@ export function ForgeHeroVisual() {
 
 	return (
 		<div
-			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth forge-hero-fit forge-hero-connected"
+			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth forge-hero-fit forge-hero-connected forge-hero-circuitry"
 			role="img"
 			aria-label="Interactive 3D model of a hammer striking an anvil, with code sparks flying. Drag to rotate."
 			style={{
