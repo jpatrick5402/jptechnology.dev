@@ -205,25 +205,7 @@ export default function Home() {
 					</motion.p>
 					<h1>
 						<motion.span className="path-step" {...heroIn(0.15)}>
-							<em>Real</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>People</span>
-						</motion.span>
-						<motion.span className="path-step" {...heroIn(0.27)}>
-							<em>Tough</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>Problems</span>
-						</motion.span>
-						<motion.span className="path-step" {...heroIn(0.39)}>
-							<em>Useful</em>
-							<span className="path-arrow" aria-hidden="true">
-								→
-							</span>
-							<span>Solutions</span>
+							Forging <em>tech</em> that makes a difference
 						</motion.span>
 					</h1>
 					<motion.p className="hero-intro" {...heroIn(0.55)}>
@@ -288,7 +270,7 @@ export default function Home() {
 							<h2>Hey, I’m Joseph.</h2>
 							<p>
 								Your friendly neighborhood engineer. Patrick Forge
-								Development is my one-person shop — I design it, I build
+								is my one-person shop — I design it, I build
 								it, and if something breaks, I’m the one who fixes it,
 								building alongside the people who live with the problem
 								every day.
