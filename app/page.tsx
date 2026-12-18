@@ -199,6 +199,9 @@ export default function Home() {
 			>
 				<HeroBackground />
 				<div className="hero-copy">
+					<motion.p className="eyebrow" {...heroIn(0.05)}>
+						<span className="live-dot" /> Hardware · Software · People
+					</motion.p>
 					<h1>
 						<motion.span className="path-step" {...heroIn(0.15)}>
 							Forging <em>tech</em> that makes a difference
