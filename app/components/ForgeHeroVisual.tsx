@@ -262,7 +262,7 @@ function ForgeModel({ light }: { light: boolean }) {
 		: { face: "#f7f2e6", body: "#e9e0cb", base: "#d8cdb2", hammer: CREAM, edge: "#a99e85" };
 
 	return (
-		<group position={[0, -0.35, 0]} rotation={[0, -0.42, 0]}>
+		<group position={[0.08, -0.35, 0]} rotation={[0, -0.42, 0]}>
 			{/* Anvil — top of face at y = 0.55 */}
 			<Part geometry={parts.face} position={[0.42, 0.43, 0]} color={shades.face} edgeColor={shades.edge} />
 			<Part geometry={parts.heel} position={[1.18, 0.18, 0]} color={shades.body} edgeColor={shades.edge} />
@@ -289,34 +289,42 @@ function ForgeModel({ light }: { light: boolean }) {
 				<meshStandardMaterial color={CORAL} emissive="#8a2c1e" emissiveIntensity={0.7} flatShading />
 			</mesh>
 
-			{/* Hammer mid-strike: tilted head, face corner on the anvil top */}
-			<group position={[0.2, 0.68, 0]} rotation={[0, 0, -0.38]}>
-				<Part geometry={parts.hammerFace} position={[0, 0.09, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
-				<Part geometry={parts.hammerHead} position={[0, 0.49, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
-				<Part geometry={parts.hammerPoll} position={[0, 0.92, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
-				{/* Eye collar where the handle seats into the head */}
-				<mesh position={[0.3, 0.62, 0]} rotation={[0, 0, -1.05]}>
-					<cylinderGeometry args={[0.185, 0.2, 0.34, 8]} />
+			{/*
+				Hammer built on perpendicular axes by construction: in local
+				space the handle runs along +Y and the head along X, so the
+				head is exactly 90 degrees to the handle. The whole hammer
+				is then tilted -0.75 rad so the handle rises to the upper
+				right and the striking face (local +X end) meets the anvil
+				top at its corner, mid-strike. Every part overlaps its
+				neighbour: face/poll overlap the head block, the handle
+				runs through the eye collar inside the head, grip rings
+				encircle the handle, and the knob caps the handle end.
+			*/}
+			<group position={[0.25, 1.13, 0]} rotation={[0, 0, -0.75]}>
+				{/* Head along X: poll (-X), block, striking face (+X) */}
+				<Part geometry={parts.hammerPoll} position={[-0.38, 0, 0]} rotation={[0, 0, Math.PI / 2]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				<Part geometry={parts.hammerHead} position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				<Part geometry={parts.hammerFace} position={[0.38, 0, 0]} rotation={[0, 0, Math.PI / 2]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				{/* Eye collar along the handle axis, through the head */}
+				<mesh position={[0, 0, 0]}>
+					<cylinderGeometry args={[0.19, 0.19, 0.8, 8]} />
 					<meshStandardMaterial color={light ? "#101813" : "#8f8468"} flatShading roughness={0.55} metalness={0.15} />
 				</mesh>
-				{/* Octagonal handle rising to the upper right */}
-				<mesh position={[1.02, 1.06, 0]} rotation={[0, 0, -1.05]}>
-					<cylinderGeometry args={[0.105, 0.14, 1.95, 8]} />
+				{/* Handle along +Y, seated through the eye into the head */}
+				<mesh position={[0, 0.75, 0]}>
+					<cylinderGeometry args={[0.105, 0.14, 1.8, 8]} />
 					<meshStandardMaterial color={HANDLE} flatShading roughness={0.72} metalness={0.02} />
 				</mesh>
-				{/* Grip rings + end knob */}
-				{[1.62, 1.78].map((along) => (
-					<mesh
-						key={along}
-						position={[0.3 + Math.sin(1.05) * along, 0.62 + Math.cos(1.05) * along, 0]}
-						rotation={[0, 0, -1.05]}
-					>
-						<cylinderGeometry args={[0.125, 0.125, 0.07, 8]} />
+				{/* Grip rings encircling the handle */}
+				{[1.28, 1.45].map((along) => (
+					<mesh key={along} position={[0, along, 0]}>
+						<cylinderGeometry args={[0.145, 0.145, 0.09, 8]} />
 						<meshStandardMaterial color={HANDLE_DARK} flatShading roughness={0.75} />
 					</mesh>
 				))}
-				<mesh position={[0.3 + Math.sin(1.05) * 1.98, 0.62 + Math.cos(1.05) * 1.98, 0]}>
-					<icosahedronGeometry args={[0.145, 0]} />
+				{/* End knob overlapping the handle tip (handle ends at y=1.65) */}
+				<mesh position={[0, 1.66, 0]}>
+					<icosahedronGeometry args={[0.16, 0]} />
 					<meshStandardMaterial color={HANDLE_DARK} flatShading roughness={0.7} />
 				</mesh>
 			</group>
@@ -325,13 +333,13 @@ function ForgeModel({ light }: { light: boolean }) {
 			<pointLight position={[0.35, 0.85, 0.7]} intensity={3.2} distance={3.2} color={CORAL} />
 
 			{/* Code / binary sparks */}
-			<Glyph glyph="</>" color={CORAL} position={[-0.85, 1.35, 0.1]} scale={0.72} />
-			<Glyph glyph="{;}" color={light ? "#18231f" : CREAM} position={[0.05, 1.85, -0.15]} scale={0.62} />
-			<Glyph glyph="1" color={ACID} position={[0.75, 2.05, 0]} scale={0.5} />
-			<Glyph glyph="0" color={CORAL} position={[1.35, 1.75, -0.1]} scale={0.5} />
-			<Glyph glyph="0" color={ACID} position={[-1.15, 0.95, 0.2]} scale={0.46} />
-			<Glyph glyph="1" color={CORAL} position={[-1.3, 1.8, -0.1]} scale={0.46} />
-			<Glyph glyph="1" color={light ? "#18231f" : CREAM} position={[1.65, 1.15, 0.15]} scale={0.42} />
+			<Glyph glyph="</>" color={CORAL} position={[-0.8, 1.3, 0.1]} scale={0.66} />
+			<Glyph glyph="{;}" color={light ? "#18231f" : CREAM} position={[0, 1.72, -0.15]} scale={0.58} />
+			<Glyph glyph="1" color={ACID} position={[0.62, 1.88, 0]} scale={0.46} />
+			<Glyph glyph="0" color={CORAL} position={[1.18, 1.62, -0.1]} scale={0.46} />
+			<Glyph glyph="0" color={ACID} position={[-1.05, 0.92, 0.2]} scale={0.44} />
+			<Glyph glyph="1" color={CORAL} position={[-1.12, 1.66, -0.1]} scale={0.44} />
+			<Glyph glyph="1" color={light ? "#18231f" : CREAM} position={[1.32, 1.08, 0.15]} scale={0.4} />
 			{SPARKS.map((spark, index) => (
 				<mesh key={index} position={spark.position} rotation={spark.rotation} scale={spark.scale}>
 					<tetrahedronGeometry args={[1, 0]} />
@@ -362,7 +370,7 @@ export function ForgeHeroVisual() {
 
 	return (
 		<div
-			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth"
+			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth forge-hero-fit"
 			role="img"
 			aria-label="Interactive 3D model of a hammer striking an anvil, with code sparks flying. Drag to rotate."
 			style={{
@@ -374,7 +382,7 @@ export function ForgeHeroVisual() {
 			<Canvas
 				gl={{ alpha: true, antialias: true }}
 				style={{ background: "transparent" }}
-				camera={{ position: [1.1, 0.75, 6.7], fov: 38 }}
+				camera={{ position: [1.15, 0.95, 8.4], fov: 38 }}
 				dpr={[1, 1.5]}
 				onCreated={({ gl }) => {
 					// Let vertical swipes scroll the page on mobile;
@@ -389,6 +397,7 @@ export function ForgeHeroVisual() {
 				<directionalLight position={[-3, -2, 4]} intensity={0.4} color="#cfe8d8" />
 				<ForgeModel light={light} />
 				<OrbitControls
+					target={[0, 0.12, 0]}
 					enablePan={false}
 					enableZoom={false}
 					rotateSpeed={0.7}
