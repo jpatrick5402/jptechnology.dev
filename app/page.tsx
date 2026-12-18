@@ -205,7 +205,7 @@ export default function Home() {
 					</motion.p>
 					<h1>
 						<motion.span className="path-step" {...heroIn(0.15)}>
-							Forging <em>tech</em> that makes a difference
+							Forging <em>tech</em> that makes a <em>difference</em>
 						</motion.span>
 					</h1>
 					<motion.p className="hero-intro" {...heroIn(0.55)}>
