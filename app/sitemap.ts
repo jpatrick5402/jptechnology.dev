@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { fieldNotes } from "./field-notes/data";
 import { initiatives } from "./initiatives/data";
 
-const baseUrl = "https://www.jptechnology.dev";
+const baseUrl = "https://patrickforge.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	return [
