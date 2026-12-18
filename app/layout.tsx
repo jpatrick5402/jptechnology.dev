@@ -3,7 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://www.jptechnology.dev"),
+	metadataBase: new URL("https://patrickforge.dev"),
 	title: "Patrick Forge | Forging tech that makes a difference",
 	description:
 		"Patrick Forge builds thoughtful hardware and software with the people facing difficult, real-world problems.",
