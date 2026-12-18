@@ -362,8 +362,8 @@ h2 em {
 .hero {
 	align-items: center;
 	display: grid;
-	gap: 48px;
-	grid-template-columns: 1.05fr 0.95fr;
+	gap: 32px;
+	grid-template-columns: 0.9fr 1.1fr;
 	min-height: 620px;
 	padding: 64px 0 56px;
 }
@@ -412,7 +412,7 @@ h2 em {
 }
 .hero-logo {
 	justify-self: center;
-	width: min(42vw, 500px);
+	width: min(52vw, 640px);
 }
 .hero-logo-img {
 	border: 1px solid var(--line);
@@ -1767,7 +1767,7 @@ h2 em {
 	}
 	.hero-logo {
 		margin: 36px auto 0;
-		width: min(88vw, 420px);
+		width: min(92vw, 480px);
 	}
 	.hero-copy {
 		padding-top: 12px;
