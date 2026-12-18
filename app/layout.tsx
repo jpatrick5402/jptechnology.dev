@@ -4,6 +4,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://patrickforge.dev"),
+	alternates: {
+		canonical: "/",
+	},
 	title: "Patrick Forge | Forging tech that makes a difference",
 	description:
 		"Patrick Forge builds thoughtful hardware and software with the people facing difficult, real-world problems.",
