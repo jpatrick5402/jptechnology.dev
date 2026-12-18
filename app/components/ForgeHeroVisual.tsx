@@ -5,76 +5,123 @@ import { OrbitControls } from "@react-three/drei";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import {
+	BufferGeometry,
 	CanvasTexture,
 	EdgesGeometry,
-	ExtrudeGeometry,
+	Float32BufferAttribute,
 	SRGBColorSpace,
-	Shape,
 } from "three";
 
 const CREAM = "#f4f0e8";
-const CREAM_SHADE = "#e7dec9";
-const HANDLE = "#d9c9a8";
+const HANDLE = "#c9a877";
+const HANDLE_DARK = "#a37f4f";
 const ACID = "#d9f95b";
 const CORAL = "#ff765f";
 const CIRCUIT = "#4c6355";
 
 /*
- * Procedural low-poly forge: the anvil and hammer head are extruded
- * side profiles (flat-shaded, no bevel, hard edges) so the silhouette
- * matches the logo — one horn on the left, clawless hammer face flush
- * with the anvil top, handle rising to the upper right. Static strike
- * pose for now; the whole object drag-rotates / auto-rotates like the
- * system model further down the page.
+ * Procedural low-poly forge with real depth: the anvil is built from
+ * tapered blocks (face plate, heel, waist narrowing in both axes,
+ * flared base and feet) plus a lofted octagonal horn whose top stays
+ * level with the face. The hammer is a tapered head with face plate,
+ * poll and eye, on an octagonal handle, caught mid-strike. Flat
+ * shading and hard edges throughout; the object floats (transparent
+ * canvas, no panel/shadow) and drag-rotates like the system model.
  */
-function useAnvilGeometry() {
-	return useMemo(() => {
-		const s = new Shape();
-		// Classic anvil profile, straight hard edges only (no curves):
-		// top face and horn top are one level horizontal line, then a
-		// short taper to the horn point, straight underside back in.
-		s.moveTo(1.45, 0.55); // heel top right
-		s.lineTo(-1.0, 0.55); // level top face + horn top
-		s.lineTo(-1.9, 0.3); // short taper to horn tip
-		s.lineTo(-0.7, -0.05); // straight horn underside
-		s.lineTo(-0.45, -0.4); // left waist
-		s.lineTo(-0.48, -0.7);
-		s.lineTo(-0.85, -1.05); // left foot flare
-		s.lineTo(-0.95, -1.35);
-		s.lineTo(0.95, -1.35); // flat base
-		s.lineTo(0.85, -1.05); // right foot flare
-		s.lineTo(0.48, -0.7);
-		s.lineTo(0.45, -0.4); // right waist
-		s.lineTo(0.95, -0.05); // under-heel diagonal
-		s.lineTo(1.45, 0.18); // heel underside
-		s.closePath(); // heel right edge up to top
 
-		const geometry = new ExtrudeGeometry(s, {
-			depth: 0.8,
-			bevelEnabled: false,
-		});
-		geometry.translate(0, 0, -0.4);
-		return geometry;
-	}, []);
+type Vec3 = [number, number, number];
+
+function geometryFromQuads(quads: Vec3[][]) {
+	const positions: number[] = [];
+	for (const [a, b, c, d] of quads) {
+		positions.push(...a, ...b, ...c, ...a, ...c, ...d);
+	}
+	const geometry = new BufferGeometry();
+	geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+	geometry.computeVertexNormals();
+	return geometry;
 }
 
-function useHammerHeadGeometry() {
-	return useMemo(() => {
-		// Tapered block, bottom face flat so it sits flush on the anvil.
-		const s = new Shape();
-		s.moveTo(-0.48, 0);
-		s.lineTo(0.48, 0);
-		s.lineTo(0.38, 0.62);
-		s.lineTo(-0.38, 0.62);
-		s.closePath();
+/** Box that tapers between its bottom and top faces (both axes). */
+function taperedBox(
+	widthBottom: number,
+	depthBottom: number,
+	widthTop: number,
+	depthTop: number,
+	height: number,
+) {
+	const yb = -height / 2;
+	const yt = height / 2;
+	const b: Vec3[] = [
+		[-widthBottom / 2, yb, -depthBottom / 2],
+		[widthBottom / 2, yb, -depthBottom / 2],
+		[widthBottom / 2, yb, depthBottom / 2],
+		[-widthBottom / 2, yb, depthBottom / 2],
+	];
+	const t: Vec3[] = [
+		[-widthTop / 2, yt, -depthTop / 2],
+		[widthTop / 2, yt, -depthTop / 2],
+		[widthTop / 2, yt, depthTop / 2],
+		[-widthTop / 2, yt, depthTop / 2],
+	];
+	return geometryFromQuads([
+		[t[3], t[2], t[1], t[0]], // top
+		[b[0], b[1], b[2], b[3]], // bottom
+		[b[3], b[2], t[2], t[3]], // front (+z)
+		[b[1], b[0], t[0], t[1]], // back
+		[b[2], b[1], t[1], t[2]], // right
+		[b[0], b[3], t[3], t[0]], // left
+	]);
+}
 
-		const geometry = new ExtrudeGeometry(s, {
-			depth: 0.58,
-			bevelEnabled: false,
-		});
-		geometry.translate(0, 0, -0.29);
-		return geometry;
-	}, []);
+/**
+ * Lofted octagonal horn. Section centers rise as the radius shrinks
+ * so the top of the horn stays level with the anvil face instead of
+ * sloping down to the tip.
+ */
+function hornGeometry() {
+	const sections = [
+		{ x: -0.35, cy: 0.26, ry: 0.29, rz: 0.35 },
+		{ x: -0.9, cy: 0.34, ry: 0.21, rz: 0.27 },
+		{ x: -1.4, cy: 0.43, ry: 0.12, rz: 0.16 },
+		{ x: -1.82, cy: 0.5, ry: 0.05, rz: 0.06 },
+	];
+	const sides = 8;
+	const rings = sections.map((section) =>
+		Array.from({ length: sides }, (_, i) => {
+			const angle = (i / sides) * Math.PI * 2 + Math.PI / sides;
+			return [
+				section.x,
+				section.cy + Math.cos(angle) * section.ry,
+				Math.sin(angle) * section.rz,
+			] as Vec3;
+		}),
+	);
+	const quads: Vec3[][] = [];
+	for (let r = 0; r < rings.length - 1; r++) {
+		for (let i = 0; i < sides; i++) {
+			const next = (i + 1) % sides;
+			quads.push([
+				rings[r][i],
+				rings[r + 1][i],
+				rings[r + 1][next],
+				rings[r][next],
+			]);
+		}
+	}
+	// Tip cap (fan around the last section center).
+	const tip = sections[sections.length - 1];
+	const last = rings[rings.length - 1];
+	for (let i = 0; i < sides; i++) {
+		const next = (i + 1) % sides;
+		quads.push([
+			last[i],
+			[tip.x - 0.04, tip.cy, 0],
+			[tip.x - 0.04, tip.cy, 0],
+			last[next],
+		]);
+	}
+	return geometryFromQuads(quads);
 }
 
 function useGlyphTexture(glyph: string, color: string) {
@@ -116,20 +163,22 @@ function Glyph({
 	);
 }
 
-/* Thin bar between two points on the anvil's front face (circuit trace). */
+/* Thin bar between two points on the anvil body (circuit trace). */
 function Trace({
 	from,
 	to,
+	z,
 }: {
 	from: [number, number];
 	to: [number, number];
+	z: number;
 }) {
 	const dx = to[0] - from[0];
 	const dy = to[1] - from[1];
 	const length = Math.hypot(dx, dy);
 	return (
 		<mesh
-			position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0.42]}
+			position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z]}
 			rotation={[0, 0, Math.atan2(dy, dx)]}
 		>
 			<boxGeometry args={[length, 0.035, 0.02]} />
@@ -154,90 +203,126 @@ const SPARKS: {
 	{ position: [1.05, 1.4, -0.3], rotation: [0.2, 0.2, 0.4], scale: 0.1, color: ACID },
 ];
 
+function Part({
+	geometry,
+	position,
+	rotation,
+	color,
+	edgeColor,
+	roughness = 0.5,
+}: {
+	geometry: BufferGeometry;
+	position: [number, number, number];
+	rotation?: [number, number, number];
+	color: string;
+	edgeColor: string;
+	roughness?: number;
+}) {
+	const edges = useMemo(() => new EdgesGeometry(geometry, 18), [geometry]);
+	return (
+		<group position={position} rotation={rotation}>
+			<mesh geometry={geometry}>
+				<meshStandardMaterial
+					color={color}
+					flatShading
+					roughness={roughness}
+					metalness={0.14}
+				/>
+			</mesh>
+			<lineSegments geometry={edges}>
+				<lineBasicMaterial color={edgeColor} transparent opacity={0.35} />
+			</lineSegments>
+		</group>
+	);
+}
+
 function ForgeModel({ light }: { light: boolean }) {
-	const anvil = useAnvilGeometry();
-	const anvilEdges = useMemo(() => new EdgesGeometry(anvil, 24), [anvil]);
-	const hammerHead = useHammerHeadGeometry();
-	const hammerEdges = useMemo(
-		() => new EdgesGeometry(hammerHead, 24),
-		[hammerHead],
+	const parts = useMemo(
+		() => ({
+			// Anvil: face plate, heel, body, waist, flare, base, feet, horn.
+			face: taperedBox(1.95, 0.66, 2.05, 0.78, 0.24),
+			heel: taperedBox(0.62, 0.6, 0.56, 0.72, 0.52),
+			body: taperedBox(0.88, 0.5, 1.4, 0.68, 0.42),
+			waist: taperedBox(0.8, 0.46, 0.88, 0.5, 0.5),
+			flare: taperedBox(1.3, 0.72, 0.8, 0.46, 0.42),
+			base: taperedBox(1.95, 1.0, 1.65, 0.82, 0.26),
+			foot: taperedBox(0.72, 1.06, 0.62, 0.94, 0.18),
+			horn: hornGeometry(),
+			// Hammer: face plate, head block, poll.
+			hammerFace: taperedBox(0.7, 0.66, 0.62, 0.58, 0.18),
+			hammerHead: taperedBox(0.62, 0.58, 0.52, 0.48, 0.62),
+			hammerPoll: taperedBox(0.52, 0.48, 0.44, 0.4, 0.24),
+		}),
+		[],
 	);
 
+	// Slightly varied shades per part so facets read with depth.
+	const shades = light
+		? { face: "#33463b", body: "#2b3d34", base: "#223129", hammer: "#18231f", edge: "#101813" }
+		: { face: "#f7f2e6", body: "#e9e0cb", base: "#d8cdb2", hammer: CREAM, edge: "#a99e85" };
+
 	return (
-		<group position={[0, -0.35, 0]} rotation={[0, -0.32, 0]}>
-			{/* Anvil */}
-			<mesh geometry={anvil}>
-				<meshStandardMaterial
-					color={light ? "#2b3d34" : CREAM_SHADE}
-					flatShading
-					roughness={0.58}
-					metalness={0.08}
-				/>
-			</mesh>
-			<lineSegments geometry={anvilEdges}>
-				<lineBasicMaterial color={light ? "#101813" : "#b7ae99"} transparent opacity={0.45} />
-			</lineSegments>
+		<group position={[0, -0.35, 0]} rotation={[0, -0.42, 0]}>
+			{/* Anvil — top of face at y = 0.55 */}
+			<Part geometry={parts.face} position={[0.42, 0.43, 0]} color={shades.face} edgeColor={shades.edge} />
+			<Part geometry={parts.heel} position={[1.18, 0.18, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.horn} position={[0, 0, 0]} color={shades.face} edgeColor={shades.edge} />
+			<Part geometry={parts.body} position={[0.28, 0.12, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.waist} position={[0.28, -0.34, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.flare} position={[0.28, -0.79, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.base} position={[0.28, -1.12, 0]} color={shades.base} edgeColor={shades.edge} />
+			<Part geometry={parts.foot} position={[-0.32, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
+			<Part geometry={parts.foot} position={[0.88, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
 
-			{/* Sparse circuit traces on the front face, one acid + one coral node */}
-			<Trace from={[-0.35, 0.42]} to={[-0.35, 0.12]} />
-			<Trace from={[-0.35, 0.12]} to={[0.05, -0.28]} />
-			<Trace from={[0.05, -0.28]} to={[0.05, -0.78]} />
-			<Trace from={[0.05, -0.78]} to={[-0.3, -1.05]} />
-			<Trace from={[-0.3, -1.05]} to={[0.28, -1.05]} />
-			<mesh position={[-0.35, 0.12, 0.45]}>
+			{/* Sparse circuit traces on the body front, one acid + one coral node */}
+			<Trace from={[-0.08, 0.28]} to={[-0.08, -0.02]} z={0.35} />
+			<Trace from={[-0.08, -0.02]} to={[0.3, -0.42]} z={0.28} />
+			<Trace from={[0.3, -0.42]} to={[0.3, -0.86]} z={0.3} />
+			<Trace from={[0.3, -0.86]} to={[-0.05, -1.08]} z={0.42} />
+			<Trace from={[-0.05, -1.08]} to={[0.55, -1.08]} z={0.46} />
+			<mesh position={[-0.08, -0.02, 0.37]}>
 				<icosahedronGeometry args={[0.075, 0]} />
-				<meshStandardMaterial
-					color={ACID}
-					emissive="#7d941f"
-					emissiveIntensity={0.7}
-					flatShading
-				/>
+				<meshStandardMaterial color={ACID} emissive="#7d941f" emissiveIntensity={0.7} flatShading />
 			</mesh>
-			<mesh position={[0.28, -1.05, 0.45]}>
+			<mesh position={[0.55, -1.08, 0.48]}>
 				<icosahedronGeometry args={[0.075, 0]} />
-				<meshStandardMaterial
-					color={CORAL}
-					emissive="#8a2c1e"
-					emissiveIntensity={0.7}
-					flatShading
-				/>
+				<meshStandardMaterial color={CORAL} emissive="#8a2c1e" emissiveIntensity={0.7} flatShading />
 			</mesh>
 
-			{/* Hammer: head face flush on the anvil top (y = 0.55) */}
-			<group position={[0.35, 0.55, 0]}>
-				<mesh geometry={hammerHead}>
-					<meshStandardMaterial
-						color={light ? "#18231f" : CREAM}
-						flatShading
-						roughness={0.5}
-						metalness={0.1}
-					/>
+			{/* Hammer mid-strike: tilted head, face corner on the anvil top */}
+			<group position={[0.2, 0.68, 0]} rotation={[0, 0, -0.38]}>
+				<Part geometry={parts.hammerFace} position={[0, 0.09, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				<Part geometry={parts.hammerHead} position={[0, 0.49, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				<Part geometry={parts.hammerPoll} position={[0, 0.92, 0]} color={shades.hammer} edgeColor={shades.edge} roughness={0.42} />
+				{/* Eye collar where the handle seats into the head */}
+				<mesh position={[0.3, 0.62, 0]} rotation={[0, 0, -1.05]}>
+					<cylinderGeometry args={[0.185, 0.2, 0.34, 8]} />
+					<meshStandardMaterial color={light ? "#101813" : "#8f8468"} flatShading roughness={0.55} metalness={0.15} />
 				</mesh>
-				<lineSegments geometry={hammerEdges}>
-					<lineBasicMaterial color={light ? "#101813" : "#c4bba6"} transparent opacity={0.45} />
-				</lineSegments>
-				{/* Handle: six-sided, rising to the upper right, seated in the head */}
-				<mesh
-					position={[0.62, 0.95, 0]}
-					rotation={[0, 0, -0.72]}
-				>
-					<cylinderGeometry args={[0.115, 0.14, 2.05, 6]} />
-					<meshStandardMaterial
-						color={HANDLE}
-						flatShading
-						roughness={0.7}
-						metalness={0.02}
-					/>
+				{/* Octagonal handle rising to the upper right */}
+				<mesh position={[1.02, 1.06, 0]} rotation={[0, 0, -1.05]}>
+					<cylinderGeometry args={[0.105, 0.14, 1.95, 8]} />
+					<meshStandardMaterial color={HANDLE} flatShading roughness={0.72} metalness={0.02} />
+				</mesh>
+				{/* Grip rings + end knob */}
+				{[1.62, 1.78].map((along) => (
+					<mesh
+						key={along}
+						position={[0.3 + Math.sin(1.05) * along, 0.62 + Math.cos(1.05) * along, 0]}
+						rotation={[0, 0, -1.05]}
+					>
+						<cylinderGeometry args={[0.125, 0.125, 0.07, 8]} />
+						<meshStandardMaterial color={HANDLE_DARK} flatShading roughness={0.75} />
+					</mesh>
+				))}
+				<mesh position={[0.3 + Math.sin(1.05) * 1.98, 0.62 + Math.cos(1.05) * 1.98, 0]}>
+					<icosahedronGeometry args={[0.145, 0]} />
+					<meshStandardMaterial color={HANDLE_DARK} flatShading roughness={0.7} />
 				</mesh>
 			</group>
 
 			{/* Impact glow at the strike point */}
-			<pointLight
-				position={[0.35, 0.85, 0.7]}
-				intensity={3.2}
-				distance={3.2}
-				color={CORAL}
-			/>
+			<pointLight position={[0.35, 0.85, 0.7]} intensity={3.2} distance={3.2} color={CORAL} />
 
 			{/* Code / binary sparks */}
 			<Glyph glyph="</>" color={CORAL} position={[-0.85, 1.35, 0.1]} scale={0.72} />
@@ -248,12 +333,7 @@ function ForgeModel({ light }: { light: boolean }) {
 			<Glyph glyph="1" color={CORAL} position={[-1.3, 1.8, -0.1]} scale={0.46} />
 			<Glyph glyph="1" color={light ? "#18231f" : CREAM} position={[1.65, 1.15, 0.15]} scale={0.42} />
 			{SPARKS.map((spark, index) => (
-				<mesh
-					key={index}
-					position={spark.position}
-					rotation={spark.rotation}
-					scale={spark.scale}
-				>
+				<mesh key={index} position={spark.position} rotation={spark.rotation} scale={spark.scale}>
 					<tetrahedronGeometry args={[1, 0]} />
 					<meshStandardMaterial
 						color={light && spark.color === CREAM ? "#18231f" : spark.color}
@@ -282,7 +362,7 @@ export function ForgeHeroVisual() {
 
 	return (
 		<div
-			className="forge-hero-3d-object forge-hero-floating"
+			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth"
 			role="img"
 			aria-label="Interactive 3D model of a hammer striking an anvil, with code sparks flying. Drag to rotate."
 			style={{
@@ -294,7 +374,7 @@ export function ForgeHeroVisual() {
 			<Canvas
 				gl={{ alpha: true, antialias: true }}
 				style={{ background: "transparent" }}
-				camera={{ position: [0.4, 0.55, 6.7], fov: 38 }}
+				camera={{ position: [1.1, 0.75, 6.7], fov: 38 }}
 				dpr={[1, 1.5]}
 				onCreated={({ gl }) => {
 					// Let vertical swipes scroll the page on mobile;
@@ -302,18 +382,11 @@ export function ForgeHeroVisual() {
 					gl.domElement.style.touchAction = "pan-y";
 				}}
 			>
-				<ambientLight intensity={1.25} />
-				<hemisphereLight args={["#f4f0e8", "#385344", 0.55]} />
-				<directionalLight
-					position={[3, 4, 5]}
-					intensity={1.9}
-					color="#f4f0e8"
-				/>
-				<directionalLight
-					position={[-4, -1, 4]}
-					intensity={0.65}
-					color="#cfe8d8"
-				/>
+				<ambientLight intensity={0.7} />
+				<hemisphereLight args={["#f4f0e8", "#385344", 0.45]} />
+				<directionalLight position={[3.5, 4.5, 5]} intensity={2.5} color="#fff6e0" />
+				<directionalLight position={[-4.5, 1.5, -3]} intensity={1.0} color="#d9f95b" />
+				<directionalLight position={[-3, -2, 4]} intensity={0.4} color="#cfe8d8" />
 				<ForgeModel light={light} />
 				<OrbitControls
 					enablePan={false}
