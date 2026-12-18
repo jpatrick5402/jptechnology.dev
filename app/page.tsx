@@ -223,6 +223,29 @@ export default function Home() {
 						Explore our work <span aria-hidden="true">↓</span>
 					</motion.a>
 				</div>
+				<motion.div
+					className="hero-logo"
+					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
+					animate={{ opacity: 1, scale: 1, y: 0 }}
+					transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+				>
+					<Image
+						className="hero-logo-img hero-logo-img--dark"
+						src="/patrick-forge-logo-dark.png"
+						alt="Patrick Forge logo: a hammer striking an anvil, with code sparks flying"
+						width={1600}
+						height={1600}
+						priority
+					/>
+					<Image
+						className="hero-logo-img hero-logo-img--light"
+						src="/patrick-forge-logo-light.png"
+						alt=""
+						aria-hidden="true"
+						width={1600}
+						height={1600}
+					/>
+				</motion.div>
 			</section>
 			<section className="ticker" aria-label="Company principles">
 				{[
