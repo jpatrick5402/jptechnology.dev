@@ -45,13 +45,12 @@ a {
 	color: inherit;
 	text-decoration: none;
 }
-.section-wrap,
-.site-nav {
+.section-wrap {
 	width: min(1200px, calc(100% - 72px));
 	margin-inline: auto;
 }
 [id] {
-	scroll-margin-top: 24px;
+	scroll-margin-top: 96px;
 }
 .section-wrap {
 	position: relative;
@@ -77,9 +76,17 @@ a {
 }
 .site-nav {
 	align-items: center;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	background: color-mix(in srgb, var(--paper) 88%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
 	display: flex;
 	justify-content: space-between;
-	padding: 28px 0;
+	padding: 16px max(36px, calc((100% - 1200px) / 2));
+	position: sticky;
+	top: 0;
+	width: 100%;
+	z-index: 50;
 }
 .wordmark {
 	align-items: center;
@@ -390,10 +397,10 @@ h2 em {
 	position: relative;
 	z-index: 1;
 }
-/* Pin the nav and hero copy to their own compositing layers so iOS
-   Safari does not blend them with the repainting hero canvas behind
-   them while scrolling (stale ghost copies). */
-.site-nav,
+/* Pin the hero copy to its own compositing layer so iOS Safari does
+   not blend it with the repainting hero canvas behind it while
+   scrolling (stale ghost copies). The sticky nav composites via
+   its backdrop blur instead. */
 .hero-copy {
 	transform: translateZ(0);
 }
@@ -1633,16 +1640,12 @@ h2 em {
 	color: var(--coral);
 }
 @media (max-width: 760px) {
-	.section-wrap,
-	.site-nav {
+	.section-wrap {
 		width: min(100% - 36px, 600px);
 	}
 	.site-nav {
 		flex-wrap: wrap;
-		padding: 20px 0;
-		position: relative;
-		/* Keep the dropdown panel above the hero headline. */
-		z-index: 50;
+		padding: 14px 18px;
 	}
 	.nav-links {
 		align-items: stretch;
