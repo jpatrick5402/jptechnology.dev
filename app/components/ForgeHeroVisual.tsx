@@ -9,7 +9,9 @@ import {
 	CanvasTexture,
 	EdgesGeometry,
 	Float32BufferAttribute,
+	Quaternion,
 	SRGBColorSpace,
+	Vector3,
 } from "three";
 
 const CREAM = "#f4f0e8";
@@ -81,7 +83,10 @@ function taperedBox(
  */
 function hornGeometry() {
 	const sections = [
-		{ x: -0.35, cy: 0.26, ry: 0.29, rz: 0.35 },
+		// Root runs deep inside the face/body so the horn is one solid
+		// with the middle, not butt-jointed against it.
+		{ x: 0.3, cy: 0.25, ry: 0.3, rz: 0.3 },
+		{ x: -0.4, cy: 0.27, ry: 0.285, rz: 0.335 },
 		{ x: -0.9, cy: 0.34, ry: 0.21, rz: 0.27 },
 		{ x: -1.4, cy: 0.43, ry: 0.12, rz: 0.16 },
 		{ x: -1.82, cy: 0.5, ry: 0.05, rz: 0.06 },
@@ -163,26 +168,40 @@ function Glyph({
 	);
 }
 
-/* Thin bar between two points on the anvil body (circuit trace). */
-function Trace({
-	from,
-	to,
-	z,
-}: {
-	from: [number, number];
-	to: [number, number];
-	z: number;
-}) {
-	const dx = to[0] - from[0];
-	const dy = to[1] - from[1];
-	const length = Math.hypot(dx, dy);
+/*
+ * Circuit trace bar between two 3D points that sit on the anvil's
+ * front surface. The bar is centred a hair proud of the surface line
+ * with enough depth to stay half-embedded, so it contacts the anvil
+ * along its whole length instead of floating or sinking.
+ */
+function Trace({ from, to, color }: { from: Vec3; to: Vec3; color: string }) {
+	const { position, quaternion, length } = useMemo(() => {
+		const a = new Vector3(...from);
+		const b = new Vector3(...to);
+		const direction = b.clone().sub(a);
+		const length = direction.length() + 0.045; // overlap joints/nodes
+		const quaternion = new Quaternion().setFromUnitVectors(
+			new Vector3(1, 0, 0),
+			direction.clone().normalize(),
+		);
+		const position = a.add(b).multiplyScalar(0.5);
+		position.z += 0.008;
+		return { position, quaternion, length };
+	}, [from, to]);
 	return (
-		<mesh
-			position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, z]}
-			rotation={[0, 0, Math.atan2(dy, dx)]}
-		>
-			<boxGeometry args={[length, 0.035, 0.02]} />
-			<meshBasicMaterial color={CIRCUIT} />
+		<mesh position={position} quaternion={quaternion}>
+			<boxGeometry args={[length, 0.04, 0.032]} />
+			<meshBasicMaterial color={color} />
+		</mesh>
+	);
+}
+
+/* Flat circuit node disc seated on the front surface, half-embedded. */
+function CircuitNode({ position, color, emissive }: { position: Vec3; color: string; emissive: string }) {
+	return (
+		<mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
+			<cylinderGeometry args={[0.078, 0.078, 0.045, 16]} />
+			<meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={0.7} flatShading />
 		</mesh>
 	);
 }
@@ -242,7 +261,9 @@ function ForgeModel({ light }: { light: boolean }) {
 			// Anvil: face plate, heel, body, waist, flare, base, feet, horn.
 			face: taperedBox(1.95, 0.66, 2.05, 0.78, 0.24),
 			heel: taperedBox(0.62, 0.6, 0.56, 0.72, 0.52),
-			body: taperedBox(0.88, 0.5, 1.4, 0.68, 0.42),
+			body: taperedBox(0.95, 0.52, 1.95, 0.72, 0.55),
+			shoulder: taperedBox(0.8, 0.56, 0.95, 0.68, 0.58),
+			heelRoot: taperedBox(0.85, 0.56, 0.95, 0.68, 0.58),
 			waist: taperedBox(0.8, 0.46, 0.88, 0.5, 0.5),
 			flare: taperedBox(1.3, 0.72, 0.8, 0.46, 0.42),
 			base: taperedBox(1.95, 1.0, 1.65, 0.82, 0.26),
@@ -267,27 +288,32 @@ function ForgeModel({ light }: { light: boolean }) {
 			<Part geometry={parts.face} position={[0.42, 0.43, 0]} color={shades.face} edgeColor={shades.edge} />
 			<Part geometry={parts.heel} position={[1.18, 0.18, 0]} color={shades.body} edgeColor={shades.edge} />
 			<Part geometry={parts.horn} position={[0, 0, 0]} color={shades.face} edgeColor={shades.edge} />
-			<Part geometry={parts.body} position={[0.28, 0.12, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.body} position={[0.35, 0.1, 0]} color={shades.body} edgeColor={shades.edge} />
+			{/* Shoulder + heel root: solid blocks overlapping horn/heel,
+			    face and body so both ends are fully connected to the middle */}
+			<Part geometry={parts.shoulder} position={[-0.32, 0.15, 0]} color={shades.body} edgeColor={shades.edge} />
+			<Part geometry={parts.heelRoot} position={[0.95, 0.15, 0]} color={shades.body} edgeColor={shades.edge} />
 			<Part geometry={parts.waist} position={[0.28, -0.34, 0]} color={shades.body} edgeColor={shades.edge} />
 			<Part geometry={parts.flare} position={[0.28, -0.79, 0]} color={shades.body} edgeColor={shades.edge} />
 			<Part geometry={parts.base} position={[0.28, -1.12, 0]} color={shades.base} edgeColor={shades.edge} />
 			<Part geometry={parts.foot} position={[-0.32, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
 			<Part geometry={parts.foot} position={[0.88, -1.32, 0]} color={shades.base} edgeColor={shades.edge} />
 
-			{/* Sparse circuit traces on the body front, one acid + one coral node */}
-			<Trace from={[-0.08, 0.28]} to={[-0.08, -0.02]} z={0.35} />
-			<Trace from={[-0.08, -0.02]} to={[0.3, -0.42]} z={0.28} />
-			<Trace from={[0.3, -0.42]} to={[0.3, -0.86]} z={0.3} />
-			<Trace from={[0.3, -0.86]} to={[-0.05, -1.08]} z={0.42} />
-			<Trace from={[-0.05, -1.08]} to={[0.55, -1.08]} z={0.46} />
-			<mesh position={[-0.08, -0.02, 0.37]}>
-				<icosahedronGeometry args={[0.075, 0]} />
-				<meshStandardMaterial color={ACID} emissive="#7d941f" emissiveIntensity={0.7} flatShading />
-			</mesh>
-			<mesh position={[0.55, -1.08, 0.48]}>
-				<icosahedronGeometry args={[0.075, 0]} />
-				<meshStandardMaterial color={CORAL} emissive="#8a2c1e" emissiveIntensity={0.7} flatShading />
-			</mesh>
+			{/*
+				Clean orthogonal circuit inlay seated on the front surface:
+				every waypoint's z is the actual front-plane depth at that
+				height (body/waist/flare), with a step waypoint at the
+				body-to-waist ledge, so traces contact the anvil throughout.
+				One acid node, one coral node.
+			*/}
+			<Trace from={[0.18, 0.2, 0.328]} to={[0.18, -0.175, 0.26]} color={light ? "#7fae8f" : CIRCUIT} />
+			<Trace from={[0.18, -0.175, 0.26]} to={[0.18, -0.34, 0.24]} color={light ? "#7fae8f" : CIRCUIT} />
+			<Trace from={[0.18, -0.34, 0.24]} to={[0.52, -0.34, 0.24]} color={light ? "#7fae8f" : CIRCUIT} />
+			<Trace from={[0.52, -0.34, 0.24]} to={[0.52, -0.58, 0.231]} color={light ? "#7fae8f" : CIRCUIT} />
+			<Trace from={[0.52, -0.58, 0.231]} to={[0.52, -0.88, 0.323]} color={light ? "#7fae8f" : CIRCUIT} />
+			<Trace from={[0.52, -0.88, 0.323]} to={[0.68, -0.88, 0.323]} color={light ? "#7fae8f" : CIRCUIT} />
+			<CircuitNode position={[0.18, 0.2, 0.336]} color={ACID} emissive="#7d941f" />
+			<CircuitNode position={[0.68, -0.88, 0.331]} color={CORAL} emissive="#8a2c1e" />
 
 			{/*
 				Hammer built on perpendicular axes by construction: in local
@@ -370,7 +396,7 @@ export function ForgeHeroVisual() {
 
 	return (
 		<div
-			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth forge-hero-fit"
+			className="forge-hero-3d-object forge-hero-floating forge-hero-3d-depth forge-hero-fit forge-hero-connected"
 			role="img"
 			aria-label="Interactive 3D model of a hammer striking an anvil, with code sparks flying. Drag to rotate."
 			style={{
