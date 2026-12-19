@@ -51,9 +51,13 @@ export default function Home() {
 	});
 
 	function goToSection(id: string) {
-		const target = document.getElementById(id);
-		if (!target) return;
-		target.scrollIntoView({ behavior: "smooth", block: "center" });
+		if (id === "top") {
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		} else {
+			const target = document.getElementById(id);
+			if (!target) return;
+			target.scrollIntoView({ behavior: "smooth", block: "center" });
+		}
 		window.history.replaceState(null, "", `#${id}`);
 		logClientAction("section_view", id);
 		// retrigger the CSS animation even if the same section is clicked twice
@@ -315,6 +319,7 @@ export default function Home() {
 					<MotionLink
 						className="product-row"
 						href={`/initiatives/${initiative.slug}`}
+						scroll
 						key={initiative.slug}
 						initial={reduceMotion ? false : { opacity: 0, y: 24 }}
 						whileInView={{ opacity: 1, y: 0 }}
@@ -429,14 +434,14 @@ export default function Home() {
 					<div className="newsletter-links">
 						{fieldNotes[0] && (
 							<p className="newsletter-latest">
-								<Link href={`/field-notes/${fieldNotes[0].slug}`}>
+								<Link href={`/field-notes/${fieldNotes[0].slug}`} scroll>
 									Latest note: {fieldNotes[0].title}{" "}
 									<span aria-hidden="true">↗</span>
 								</Link>
 							</p>
 						)}
 						<p className="newsletter-latest">
-							<Link href="/field-notes">
+							<Link href="/field-notes" scroll>
 								Browse all field notes{" "}
 								<span aria-hidden="true">↗</span>
 							</Link>
