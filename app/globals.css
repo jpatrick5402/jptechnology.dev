@@ -50,7 +50,34 @@ a {
 	margin-inline: auto;
 }
 [id] {
-	scroll-margin-top: 96px;
+	/* Anchor targets land with their heading just below the sticky nav
+	   (~69px tall). Sections carry large top padding, so each section's
+	   scroll margin subtracts that padding from the heading offset. */
+	--anchor-section-top-offset: 92px;
+	scroll-margin-top: var(--anchor-section-top-offset);
+}
+#top {
+	scroll-margin-top: 0;
+}
+#about,
+#initiatives {
+	scroll-margin-top: calc(var(--anchor-section-top-offset) - 90px);
+}
+#idea {
+	scroll-margin-top: calc(var(--anchor-section-top-offset) - 110px);
+}
+#updates {
+	scroll-margin-top: calc(var(--anchor-section-top-offset) - 88px);
+}
+@media (max-width: 760px) {
+	#about {
+		scroll-margin-top: calc(var(--anchor-section-top-offset) - 72px);
+	}
+	#initiatives,
+	#idea,
+	#updates {
+		scroll-margin-top: calc(var(--anchor-section-top-offset) - 64px);
+	}
 }
 .section-wrap {
 	position: relative;
