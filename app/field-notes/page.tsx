@@ -32,7 +32,7 @@ export default function FieldNotesPage() {
 	return (
 		<main className="product-page">
 			<nav className="site-nav" aria-label="Main navigation">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge
@@ -63,6 +63,7 @@ export default function FieldNotesPage() {
 						<Link
 							className="field-note-entry"
 							href={`/field-notes/${note.slug}`}
+							scroll
 							key={note.slug}
 						>
 							<span className="field-note-date">
@@ -93,7 +94,7 @@ export default function FieldNotesPage() {
 				</div>
 			</section>
 			<footer className="site-footer section-wrap">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge

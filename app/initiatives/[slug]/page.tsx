@@ -54,7 +54,7 @@ export default async function InitiativePage({
 	return (
 		<main className="product-page">
 			<nav className="site-nav" aria-label="Main navigation">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge
@@ -161,7 +161,7 @@ export default async function InitiativePage({
 				)}
 			</section>
 			<footer className="site-footer section-wrap">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge
