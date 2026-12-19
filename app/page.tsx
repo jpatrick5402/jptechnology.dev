@@ -56,7 +56,7 @@ export default function Home() {
 		} else {
 			const target = document.getElementById(id);
 			if (!target) return;
-			target.scrollIntoView({ behavior: "smooth", block: "center" });
+			target.scrollIntoView({ behavior: "smooth", block: "start" });
 		}
 		window.history.replaceState(null, "", `#${id}`);
 		logClientAction("section_view", id);
