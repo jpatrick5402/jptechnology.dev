@@ -103,7 +103,7 @@ export default async function FieldNotePage({
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
 			<nav className="site-nav" aria-label="Main navigation">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge
@@ -113,7 +113,7 @@ export default async function FieldNotePage({
 			</nav>
 			<section className="product-hero product-hero--single section-wrap">
 				<div className="product-hero-copy">
-					<Link className="back-link" href="/field-notes">
+					<Link className="back-link" href="/field-notes" scroll>
 						<span className="back-link-arrow" aria-hidden="true">
 							←
 						</span>
@@ -174,7 +174,7 @@ export default async function FieldNotePage({
 				</div>
 			</section>
 			<footer className="site-footer section-wrap">
-				<Link className="wordmark" href="/">
+				<Link className="wordmark" href="/" scroll>
 					<Image src="/patrick-forge-mark.png" alt="Patrick Forge logo" width={28} height={28} className="wordmark-mark" priority />
 					<span>
 						Patrick<span className="wordmark-dot"> </span>Forge
